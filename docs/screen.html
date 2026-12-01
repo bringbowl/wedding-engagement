@@ -249,23 +249,116 @@
       left: 36px;
       right: 36px;
       display: grid;
-      grid-template-columns: 460px 1fr;
+      grid-template-columns: clamp(340px, 27vw, 460px) 1fr;
       gap: 28px;
       z-index: 20;
     }
 
-    /* 左側：大螢幕即時榜單 (Live Leaderboard Column) */
+    /* 左側：常駐掃碼入場 QR Code 面板 (Always-On Join QR Column) */
     .leaderboard-column {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: rgba(10, 20, 14, 0.78);
+      background: rgba(10, 20, 14, 0.82);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(197, 155, 76, 0.4);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
       border-radius: 20px;
-      padding: 16px 18px;
+      padding: 16px 20px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .qr-sidebar-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 12px;
+      padding: 6px 2px;
+      text-align: center;
+      min-height: 0;
+    }
+
+    .qr-sidebar-frame {
+      width: min(100%, 38vh, 330px);
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(250, 204, 21, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .qr-sidebar-frame:hover {
+      transform: scale(1.02);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 0 5px rgba(250, 204, 21, 0.78);
+    }
+
+    .qr-sidebar-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-sidebar-cta {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.18rem, 1.55vw, 1.5rem);
+      font-weight: 900;
+      color: #fef08a;
+      letter-spacing: 1px;
+      line-height: 1.3;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    .qr-sidebar-steps {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .qr-sidebar-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: clamp(0.8rem, 0.96vw, 0.94rem);
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.3;
+    }
+
+    .qr-sidebar-live-badge {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.16), rgba(250, 204, 21, 0.14));
+      border: 1px solid rgba(134, 239, 172, 0.4);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: clamp(0.76rem, 0.88vw, 0.86rem);
+      font-weight: 700;
+      color: #bbf7d0;
+      letter-spacing: 0.4px;
+    }
+
+    body.mist-anonymous-mode .qr-sidebar-frame {
+      width: min(100%, 34vh, 290px);
+    }
+
+    body.mist-anonymous-mode .qr-sidebar-live-badge {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.25), rgba(245, 158, 11, 0.25));
+      border-color: rgba(250, 204, 21, 0.65);
+      color: #fef08a;
     }
 
     .column-header {
@@ -1506,17 +1599,31 @@
   <!-- 3. 16:9 主戰況舞台 (左側風雲榜 + 右側多跑道奔馳) -->
   <main class="broadcast-main-stage" id="mainBroadcastStage">
     
-    <!-- 左側欄：前五名大風雲榜 -->
+    <!-- 左側欄：常駐掃碼入場 QR Code 區 -->
     <section class="leaderboard-column">
       <div class="column-header">
         <div class="column-title">
-          <span>🏆</span> 現場領跑排名前五名
+          <span>📱</span> 掃碼馬上加入賽跑
         </div>
-        <div class="column-subtitle">即時同步全場賓客手機</div>
+        <div class="column-subtitle">免下載 APP · 即時開跑</div>
       </div>
 
-      <div class="rank-cards-list" id="screenRankList">
-        <!-- 由 JS 動態注入前五名卡片 -->
+      <div class="qr-sidebar-body">
+        <div class="qr-sidebar-frame" onclick="openQrPopup()" title="點擊放大全螢幕 QR Code">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 47 47" shape-rendering="crispEdges" aria-label="森林大賽跑入場 QR Code"><rect x="-4" y="-4" width="47" height="47" fill="#ffffff"/><path d="M1,1h7v1h-7zM12,1h1v1h-1zM14,1h1v1h-1zM16,1h1v1h-1zM18,1h2v1h-2zM21,1h1v1h-1zM23,1h1v1h-1zM25,1h1v1h-1zM31,1h7v1h-7zM1,2h1v1h-1zM7,2h1v1h-1zM11,2h6v1h-6zM18,2h1v1h-1zM20,2h1v1h-1zM23,2h1v1h-1zM26,2h4v1h-4zM31,2h1v1h-1zM37,2h1v1h-1zM1,3h1v1h-1zM3,3h3v1h-3zM7,3h1v1h-1zM9,3h1v1h-1zM11,3h2v1h-2zM14,3h2v1h-2zM17,3h1v1h-1zM19,3h4v1h-4zM25,3h1v1h-1zM27,3h3v1h-3zM31,3h1v1h-1zM33,3h3v1h-3zM37,3h1v1h-1zM1,4h1v1h-1zM3,4h3v1h-3zM7,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM15,4h2v1h-2zM18,4h1v1h-1zM20,4h1v1h-1zM23,4h1v1h-1zM25,4h5v1h-5zM31,4h1v1h-1zM33,4h3v1h-3zM37,4h1v1h-1zM1,5h1v1h-1zM3,5h3v1h-3zM7,5h1v1h-1zM9,5h3v1h-3zM13,5h1v1h-1zM15,5h1v1h-1zM17,5h1v1h-1zM19,5h3v1h-3zM24,5h3v1h-3zM29,5h1v1h-1zM31,5h1v1h-1zM33,5h3v1h-3zM37,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM13,6h1v1h-1zM16,6h2v1h-2zM19,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM25,6h5v1h-5zM31,6h1v1h-1zM37,6h1v1h-1zM1,7h7v1h-7zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM29,7h1v1h-1zM31,7h7v1h-7zM9,8h3v1h-3zM14,8h3v1h-3zM24,8h2v1h-2zM29,8h1v1h-1zM1,9h1v1h-1zM3,9h5v1h-5zM11,9h3v1h-3zM16,9h1v1h-1zM19,9h5v1h-5zM25,9h3v1h-3zM31,9h5v1h-5zM2,10h4v1h-4zM8,10h2v1h-2zM13,10h1v1h-1zM16,10h2v1h-2zM26,10h1v1h-1zM29,10h2v1h-2zM32,10h1v1h-1zM35,10h2v1h-2zM1,11h1v1h-1zM3,11h1v1h-1zM5,11h7v1h-7zM13,11h1v1h-1zM18,11h1v1h-1zM21,11h2v1h-2zM24,11h2v1h-2zM27,11h3v1h-3zM31,11h2v1h-2zM34,11h4v1h-4zM1,12h5v1h-5zM9,12h1v1h-1zM12,12h2v1h-2zM17,12h1v1h-1zM22,12h3v1h-3zM32,12h1v1h-1zM37,12h1v1h-1zM1,13h4v1h-4zM6,13h2v1h-2zM9,13h2v1h-2zM13,13h2v1h-2zM18,13h2v1h-2zM23,13h4v1h-4zM28,13h1v1h-1zM30,13h2v1h-2zM33,13h1v1h-1zM35,13h3v1h-3zM1,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM9,14h1v1h-1zM14,14h2v1h-2zM17,14h6v1h-6zM24,14h1v1h-1zM26,14h1v1h-1zM29,14h2v1h-2zM32,14h1v1h-1zM1,15h2v1h-2zM7,15h1v1h-1zM10,15h2v1h-2zM13,15h6v1h-6zM22,15h1v1h-1zM28,15h1v1h-1zM31,15h4v1h-4zM36,15h2v1h-2zM2,16h3v1h-3zM6,16h1v1h-1zM10,16h1v1h-1zM12,16h1v1h-1zM14,16h1v1h-1zM17,16h3v1h-3zM21,16h3v1h-3zM30,16h1v1h-1zM32,16h2v1h-2zM36,16h2v1h-2zM4,17h2v1h-2zM7,17h1v1h-1zM11,17h2v1h-2zM14,17h4v1h-4zM22,17h1v1h-1zM26,17h3v1h-3zM30,17h2v1h-2zM33,17h1v1h-1zM35,17h3v1h-3zM1,18h3v1h-3zM6,18h1v1h-1zM8,18h3v1h-3zM12,18h1v1h-1zM14,18h3v1h-3zM18,18h2v1h-2zM21,18h1v1h-1zM23,18h1v1h-1zM25,18h3v1h-3zM29,18h2v1h-2zM32,18h1v1h-1zM36,18h1v1h-1zM7,19h1v1h-1zM12,19h1v1h-1zM16,19h2v1h-2zM20,19h1v1h-1zM23,19h1v1h-1zM26,19h4v1h-4zM31,19h1v1h-1zM33,19h2v1h-2zM36,19h2v1h-2zM5,20h1v1h-1zM8,20h1v1h-1zM12,20h2v1h-2zM16,20h1v1h-1zM20,20h4v1h-4zM25,20h1v1h-1zM28,20h1v1h-1zM34,20h1v1h-1zM37,20h1v1h-1zM1,21h1v1h-1zM3,21h1v1h-1zM7,21h1v1h-1zM10,21h2v1h-2zM15,21h2v1h-2zM18,21h1v1h-1zM20,21h1v1h-1zM26,21h3v1h-3zM30,21h2v1h-2zM33,21h3v1h-3zM3,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM17,22h1v1h-1zM19,22h3v1h-3zM24,22h1v1h-1zM29,22h1v1h-1zM34,22h1v1h-1zM2,23h1v1h-1zM7,23h1v1h-1zM9,23h2v1h-2zM13,23h1v1h-1zM15,23h3v1h-3zM19,23h1v1h-1zM23,23h1v1h-1zM25,23h1v1h-1zM27,23h8v1h-8zM36,23h2v1h-2zM1,24h2v1h-2zM4,24h2v1h-2zM9,24h1v1h-1zM11,24h1v1h-1zM14,24h1v1h-1zM16,24h1v1h-1zM21,24h1v1h-1zM25,24h1v1h-1zM29,24h1v1h-1zM31,24h3v1h-3zM36,24h2v1h-2zM2,25h1v1h-1zM4,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM12,25h1v1h-1zM15,25h2v1h-2zM19,25h1v1h-1zM21,25h8v1h-8zM31,25h3v1h-3zM35,25h2v1h-2zM1,26h3v1h-3zM5,26h2v1h-2zM8,26h2v1h-2zM16,26h2v1h-2zM29,26h1v1h-1zM32,26h1v1h-1zM35,26h1v1h-1zM1,27h1v1h-1zM4,27h4v1h-4zM9,27h4v1h-4zM15,27h1v1h-1zM21,27h1v1h-1zM23,27h6v1h-6zM32,27h2v1h-2zM35,27h3v1h-3zM1,28h1v1h-1zM6,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM17,28h1v1h-1zM22,28h3v1h-3zM27,28h1v1h-1zM30,28h4v1h-4zM36,28h1v1h-1zM1,29h1v1h-1zM3,29h3v1h-3zM7,29h1v1h-1zM9,29h2v1h-2zM12,29h1v1h-1zM14,29h2v1h-2zM18,29h1v1h-1zM23,29h14v1h-14zM9,30h1v1h-1zM11,30h1v1h-1zM17,30h8v1h-8zM26,30h1v1h-1zM28,30h2v1h-2zM33,30h2v1h-2zM1,31h7v1h-7zM11,31h1v1h-1zM13,31h6v1h-6zM21,31h2v1h-2zM25,31h1v1h-1zM27,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM35,31h3v1h-3zM1,32h1v1h-1zM7,32h1v1h-1zM9,32h3v1h-3zM15,32h1v1h-1zM17,32h3v1h-3zM21,32h3v1h-3zM27,32h1v1h-1zM29,32h1v1h-1zM33,32h2v1h-2zM36,32h2v1h-2zM1,33h1v1h-1zM3,33h3v1h-3zM7,33h1v1h-1zM9,33h2v1h-2zM13,33h1v1h-1zM15,33h3v1h-3zM22,33h1v1h-1zM25,33h9v1h-9zM35,33h3v1h-3zM1,34h1v1h-1zM3,34h3v1h-3zM7,34h1v1h-1zM9,34h1v1h-1zM11,34h1v1h-1zM16,34h1v1h-1zM18,34h2v1h-2zM21,34h3v1h-3zM25,34h2v1h-2zM28,34h4v1h-4zM33,34h1v1h-1zM36,34h1v1h-1zM1,35h1v1h-1zM3,35h3v1h-3zM7,35h1v1h-1zM9,35h1v1h-1zM13,35h6v1h-6zM20,35h1v1h-1zM23,35h1v1h-1zM25,35h1v1h-1zM29,35h1v1h-1zM34,35h2v1h-2zM37,35h1v1h-1zM1,36h1v1h-1zM7,36h1v1h-1zM10,36h2v1h-2zM14,36h1v1h-1zM16,36h1v1h-1zM19,36h5v1h-5zM27,36h1v1h-1zM29,36h2v1h-2zM33,36h1v1h-1zM37,36h1v1h-1zM1,37h7v1h-7zM9,37h1v1h-1zM12,37h2v1h-2zM15,37h2v1h-2zM18,37h1v1h-1zM20,37h1v1h-1zM23,37h2v1h-2zM26,37h2v1h-2zM30,37h2v1h-2zM33,37h5v1h-5z" fill="#000000"/></svg>
+        </div>
+
+        <div class="qr-sidebar-cta">手機相機一掃 · 馬上開跑！</div>
+
+        <div class="qr-sidebar-steps">
+          <div class="qr-sidebar-step"><span>🐾</span><span>輸入真實姓名 · 挑選專屬動物陣營</span></div>
+          <div class="qr-sidebar-step"><span>⚡</span><span>瘋狂點擊幫陣營加速衝刺</span></div>
+          <div class="qr-sidebar-step"><span>🏆</span><span>搶進前三名贏取神秘大獎！</span></div>
+        </div>
+
+        <div class="qr-sidebar-live-badge" id="qrSidebarStatus">
+          🔥 目前全場已有 <span id="qrLivePlayersCount">0</span> 位跑者激戰中
+        </div>
       </div>
     </section>
 
@@ -1623,7 +1730,7 @@
   <!-- 6. 浮動操作工具列 (Hover 顯現) -->
   <div class="screen-toolbar">
     <button class="tool-btn" id="qrToggleBtn" onclick="toggleQrPopup()" style="border-color: #facc15; color: #fef08a;">
-      <span>📱</span> <span id="qrToggleText">顯示入場 QR Code (Q)</span>
+      <span>🔍</span> <span id="qrToggleText">放大 QR Code (Q)</span>
     </button>
     <button class="tool-btn" id="audioBtn" onclick="toggleAudio()">
       <span>🎵</span> <span id="audioText">播放大自然與氛圍音</span>
@@ -1831,10 +1938,14 @@
       const sorted = getSortedTeams();
       const top5 = sorted.slice(0, 5);
 
-      // 全場總累積里程
+      // 全場總累積里程與即時參賽總人數
       const totalMeters = sorted.reduce((sum, t) => sum + (t.meters || 0), 0);
       const totalElem = document.getElementById('globalTotalMeters');
       if (totalElem) totalElem.textContent = totalMeters.toLocaleString() + ' m';
+
+      const totalPlayers = sorted.reduce((sum, t) => sum + (t.membersCount || 0), 0);
+      const playersEl = document.getElementById('qrLivePlayersCount');
+      if (playersEl) playersEl.textContent = String(totalPlayers);
 
       // 1. 左側風雲榜渲染 (名次變更時上下流暢滑動)
       const listContainer = document.getElementById('screenRankList');
@@ -2575,14 +2686,14 @@
       const overlay = document.getElementById('screenQrOverlay');
       const btnText = document.getElementById('qrToggleText');
       if (overlay) overlay.classList.add('active');
-      if (btnText) btnText.textContent = '關閉入場 QR Code (Q)';
+      if (btnText) btnText.textContent = '關閉放大 QR Code (Q)';
     }
 
     function closeQrPopup() {
       const overlay = document.getElementById('screenQrOverlay');
       const btnText = document.getElementById('qrToggleText');
       if (overlay) overlay.classList.remove('active');
-      if (btnText) btnText.textContent = '顯示入場 QR Code (Q)';
+      if (btnText) btnText.textContent = '放大 QR Code (Q)';
     }
 
     function toggleQrPopup() {
