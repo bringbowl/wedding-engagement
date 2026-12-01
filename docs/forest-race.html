@@ -2995,6 +2995,11 @@
         }
         rtdb = firebase.database();
 
+        // 校準 Firebase 雲端伺服器時間差，確保全場手機與大螢幕 30 秒倒數毫秒同步
+        rtdb.ref('.info/serverTimeOffset').on('value', snap => {
+          serverTimeOffset = snap.val() || 0;
+        });
+
         // 監聽連線狀態
         rtdb.ref('.info/connected').on('value', snap => {
           if (snap.val() === true) {
@@ -3144,6 +3149,11 @@
     let isRaceFinished = false;
     let mistSprintTimer = null;
     let currentGameState = { mode: 'normal' };
+    let serverTimeOffset = 0;
+
+    function getServerNow() {
+      return Date.now() + serverTimeOffset;
+    }
 
     function updateAdminGameStatusPill(state) {
       const pill = document.getElementById('admin-game-status-pill');
@@ -3174,18 +3184,22 @@
       const strideBadge = document.getElementById('tap-stride-badge');
 
       if (state.mode === 'mist') {
-        const endsAt = state.mistEndsAt || (Date.now() + 30000);
-        const now = Date.now();
+        const endsAt = state.mistEndsAt || (getServerNow() + 30000);
+        const now = getServerNow();
         const remainingSec = Math.max(0, Math.ceil((endsAt - now) / 1000));
 
         if (remainingSec > 0) {
           isMistSprintActive = true;
           isRaceFinished = false;
-          // 進入 30 秒迷霧衝刺：自動收起進行中的選擇題彈窗，讓賓客無干擾全力狂點！
+          // 進入 30 秒迷霧衝刺：自動收起進行中的選擇題彈窗與全榜抽屜，嚴防洩密且無干擾全力狂點！
           const activeTriviaModal = document.getElementById('trivia-modal');
           if (activeTriviaModal && activeTriviaModal.style.display === 'flex') {
             activeTriviaModal.style.display = 'none';
             isTriviaClickLocked = false;
+          }
+          const drawer = document.getElementById('leaderboard-drawer');
+          if (drawer && drawer.style.display === 'flex') {
+            drawer.style.display = 'none';
           }
           if (overlay) overlay.classList.add('active');
           if (banner) banner.classList.add('active');
@@ -3201,9 +3215,12 @@
             if (textSpan) textSpan.textContent = '🔥 迷霧衝刺狂點！';
           }
 
+          // 立即將手機上方聚焦榜單切換為迷霧封印狀態
+          if (typeof updateFocusLeaderboard === 'function') updateFocusLeaderboard();
+
           if (mistSprintTimer) clearInterval(mistSprintTimer);
           mistSprintTimer = setInterval(() => {
-            const curRem = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+            const curRem = Math.max(0, Math.ceil((endsAt - getServerNow()) / 1000));
             if (timerBadge) timerBadge.textContent = `${curRem}s`;
             if (curRem <= 0) {
               clearInterval(mistSprintTimer);
@@ -3227,7 +3244,8 @@
       if (overlay) overlay.classList.remove('active');
       if (banner) banner.classList.remove('active');
 
-      if (state.mode === 'finished') {
+      if (state.mode === 'finished' || state.mode === 'mist') {
+        // state.mode === 'mist' 走到此處代表 remainingSec <= 0（已倒數完畢），維持封榜狀態不解鎖
         isRaceFinished = true;
         flushCloudSync();
         const activeTriviaModal = document.getElementById('trivia-modal');
@@ -3244,6 +3262,7 @@
           strideBadge.textContent = '封榜';
           strideBadge.style.background = '#64748b';
         }
+        if (typeof updateFocusLeaderboard === 'function') updateFocusLeaderboard();
         renderAndShowAwardsModal();
       } else {
         // normal 模式
@@ -3254,9 +3273,10 @@
           if (textSpan) textSpan.textContent = '向前衝刺！';
         }
         if (strideBadge) {
-          strideBadge.textContent = '+2m';
-          strideBadge.style.background = '';
+          strideBadge.textContent = (nitroRemainingSeconds > 0) ? '+4m 🔥' : '+2m';
+          strideBadge.style.background = (nitroRemainingSeconds > 0) ? 'linear-gradient(135deg, #ef4444 0%, #f59e0b 100%)' : '';
         }
+        if (typeof updateFocusLeaderboard === 'function') updateFocusLeaderboard();
         closeAwardsModal();
       }
     }
@@ -3293,6 +3313,7 @@
       // 盛大彩砲與音效
       blastMegaConfettiCannon(getActiveTheme());
       playSuccessChime();
+      if (typeof updateFocusLeaderboard === 'function') updateFocusLeaderboard();
 
       setTimeout(() => {
         renderAndShowAwardsModal();
@@ -3303,7 +3324,7 @@
       if (!confirm("⚠️ 確認啟動「迷霧森林最後衝刺」？\n\n・全場賓客手機將同步進入 30 秒倒數！\n・點擊步數提升為 3X 暴走 (+6m/擊)！\n・倒數結束自動鎖定並公布前三名頒獎榜！\n\n確定請點「確定」！")) {
         return;
       }
-      const now = Date.now();
+      const now = getServerNow();
       const state = {
         mode: 'mist',
         mistStartedAt: now,
@@ -3319,7 +3340,7 @@
 
     function adminTriggerFinishRace() {
       if (!confirm("確定要立即結束比賽並封榜嗎？全場將定格最終成績並彈出頒獎榜。")) return;
-      const state = { mode: 'finished', finishedAt: Date.now() };
+      const state = { mode: 'finished', finishedAt: getServerNow() };
       if (rtdb) {
         rtdb.ref('gameState').set(state).catch(e => console.warn(e));
       } else {
@@ -5550,7 +5571,7 @@
       const strideBadge = document.getElementById('tap-stride-badge');
       
       if (badge) badge.style.display = 'inline-flex';
-      if (strideBadge) {
+      if (strideBadge && !isMistSprintActive && !isRaceFinished) {
         strideBadge.textContent = '+4m 🔥';
         strideBadge.style.background = 'linear-gradient(135deg, #ef4444 0%, #f59e0b 100%)';
       }
@@ -5565,8 +5586,16 @@
           nitroTimerInterval = null;
           if (badge) badge.style.display = 'none';
           if (strideBadge) {
-            strideBadge.textContent = '+2m';
-            strideBadge.style.background = '';
+            if (isMistSprintActive) {
+              strideBadge.textContent = '+6m 🔥';
+              strideBadge.style.background = 'linear-gradient(135deg, #ef4444 0%, #f59e0b 100%)';
+            } else if (isRaceFinished) {
+              strideBadge.textContent = '封榜';
+              strideBadge.style.background = '#64748b';
+            } else {
+              strideBadge.textContent = '+2m';
+              strideBadge.style.background = '';
+            }
           }
         }
       }, 1000);
@@ -5596,15 +5625,28 @@
     function updateFocusLeaderboard() {
       if (!currentUser) return;
 
+      const container = document.getElementById('focus-rankings-container');
+      if (!container) return;
+
+      // 🌫️ 迷霧森林 30 秒衝刺期間：手機端同步封印即時名次，貫徹盲打懸疑宗旨、嚴防偷看排名！
+      if (isMistSprintActive) {
+        if (!container.querySelector('.mist-sealed-rank-card')) {
+          container.innerHTML = `
+            <div class="mist-sealed-rank-card" style="background:linear-gradient(135deg, rgba(16,32,24,0.92), rgba(28,48,38,0.92)); border:1px solid rgba(250,204,21,0.55); border-radius:12px; padding:10px 12px; text-align:center; color:#fef08a; box-shadow:0 4px 16px rgba(0,0,0,0.22);">
+              <div style="font-size:0.86rem; font-weight:800; letter-spacing:0.5px;">🌫️ 迷霧森林封鎖排名中 · 誰在超車無人知曉！</div>
+              <div style="font-size:0.72rem; color:#e2e8f0; margin-top:3px;">最後 30 秒 3X 暴走 (+6m/擊)，倒數歸零大螢幕直接揭曉前三名！</div>
+            </div>
+          `;
+        }
+        return;
+      }
+
       const sorted = getSortedTeams();
       const myIndex = sorted.findIndex(t => t.id === currentUser.animalId);
       if (myIndex === -1) return;
 
       const myRank = myIndex + 1;
       const myTeam = sorted[myIndex];
-
-      const container = document.getElementById('focus-rankings-container');
-      if (!container) return;
 
       // 決定要渲染的 5 個名次 (1-based index)
       // 目標包含：第一名、第二名、自己隊伍的名次、前一名、後一名
@@ -5758,6 +5800,21 @@
       const drawer = document.getElementById('leaderboard-drawer');
       const listContainer = document.getElementById('drawer-rank-list');
       if (!drawer || !listContainer) return;
+
+      // 🌫️ 迷霧 30 秒衝刺期間封印全榜，防止偷看最終排名！
+      if (isMistSprintActive) {
+        listContainer.innerHTML = `
+          <div style="margin:24px 8px; padding:26px 18px; border-radius:18px; background:linear-gradient(145deg, #0f2419, #1d3a2c); border:1.5px solid rgba(250,204,21,0.55); text-align:center; color:#fef08a; box-shadow:0 12px 30px rgba(0,0,0,0.25);">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🌫️</div>
+            <div style="font-size:1.05rem; font-weight:800; letter-spacing:1px;">迷霧森林衝刺中 · 全榜神秘封印！</div>
+            <div style="font-size:0.82rem; color:#e2e8f0; margin-top:8px; line-height:1.6;">
+              最後 30 秒盲打超車正激烈上演！<br>快回到賽道狂點 <strong>+6m</strong>，倒數歸零瞬間由大螢幕盛大揭曉前三名！
+            </div>
+          </div>
+        `;
+        drawer.style.display = 'flex';
+        return;
+      }
 
       const sorted = getSortedTeams();
       listContainer.innerHTML = '';

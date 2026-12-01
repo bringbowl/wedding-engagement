@@ -839,24 +839,24 @@
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    /* 跑道進度條顏色按「名次」統一著色，無法透過專屬動物顏色猜測隊伍！ */
-    body.mist-anonymous-mode .sprint-lane:nth-child(1) .lane-progress-bar {
+    /* 跑道進度條顏色按「即時名次 data-rank」統一著色，超車瞬間立刻變色，絕不洩漏隊伍身份！ */
+    body.mist-anonymous-mode .sprint-lane[data-rank="1"] .lane-progress-bar {
       background: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #fef08a 100%) !important;
       box-shadow: 0 0 24px rgba(250, 204, 21, 0.8) !important;
     }
-    body.mist-anonymous-mode .sprint-lane:nth-child(2) .lane-progress-bar {
+    body.mist-anonymous-mode .sprint-lane[data-rank="2"] .lane-progress-bar {
       background: linear-gradient(90deg, #0369a1 0%, #06b6d4 50%, #67e8f9 100%) !important;
       box-shadow: 0 0 24px rgba(6, 182, 212, 0.8) !important;
     }
-    body.mist-anonymous-mode .sprint-lane:nth-child(3) .lane-progress-bar {
+    body.mist-anonymous-mode .sprint-lane[data-rank="3"] .lane-progress-bar {
       background: linear-gradient(90deg, #9a3412 0%, #ea580c 50%, #fed7aa 100%) !important;
       box-shadow: 0 0 24px rgba(234, 88, 12, 0.8) !important;
     }
-    body.mist-anonymous-mode .sprint-lane:nth-child(4) .lane-progress-bar {
+    body.mist-anonymous-mode .sprint-lane[data-rank="4"] .lane-progress-bar {
       background: linear-gradient(90deg, #6b21a8 0%, #a855f7 50%, #e9d5ff 100%) !important;
       box-shadow: 0 0 24px rgba(168, 85, 247, 0.8) !important;
     }
-    body.mist-anonymous-mode .sprint-lane:nth-child(5) .lane-progress-bar {
+    body.mist-anonymous-mode .sprint-lane[data-rank="5"] .lane-progress-bar {
       background: linear-gradient(90deg, #065f46 0%, #10b981 50%, #a7f3d0 100%) !important;
       box-shadow: 0 0 24px rgba(16, 185, 129, 0.8) !important;
     }
@@ -1506,6 +1506,12 @@
     let isMistSprintActive = false;
     let isRaceFinished = false;
     let mistCountdownTimer = null;
+    let mistFinishTimeout = null;
+    let serverTimeOffset = 0;
+
+    function getServerNow() {
+      return Date.now() + serverTimeOffset;
+    }
 
     function initFirebase() {
       try {
@@ -1514,8 +1520,14 @@
         }
         rtdb = firebase.database();
 
+        // 校準 Firebase 雲端伺服器時間差，確保大螢幕與全場 200+ 手機倒數毫秒級同步
+        rtdb.ref('.info/serverTimeOffset').on('value', snap => {
+          serverTimeOffset = snap.val() || 0;
+        });
+
         // 監聽連線狀態
         rtdb.ref('.info/connected').on('value', snap => {
+          if (isLocalSimActive) return;
           const isConnected = !!snap.val();
           const pill = document.getElementById('liveStatusText');
           if (pill) {
@@ -1759,6 +1771,7 @@
             lane = document.createElement('div');
             lane.className = `sprint-lane ${isLeader ? 'is-leader-lane' : ''}`;
             lane.dataset.teamId = team.id;
+            lane.dataset.rank = String(idx + 1);
             lane.style.top = topPosition;
             lane.style.opacity = '0';
             lane.style.transform = 'scale(0.95)';
@@ -1806,6 +1819,7 @@
           } else {
             // 平滑滑動至新名次高度 (FLIP 上下滑動效果關鍵！)
             lane.style.top = topPosition;
+            lane.dataset.rank = String(idx + 1);
             if (isLeader) {
               lane.classList.add('is-leader-lane');
             } else {
@@ -1868,6 +1882,15 @@
           }
         });
       }
+
+      // 迷霧模式中即時刷新頂部全場累積總里程（不需等待每秒 tick）
+      if (isMistSprintActive) {
+        const mistOdometer = document.getElementById('mistOdometerVal');
+        if (mistOdometer) {
+          const total = sorted.reduce((sum, t) => sum + (t.meters || 0), 0);
+          mistOdometer.textContent = total.toLocaleString();
+        }
+      }
     }
 
     // =========================================================
@@ -1914,7 +1937,7 @@
       }
 
       // 3. 啟動本地迷霧衝刺（30秒）
-      const endsAt = Date.now() + 30000;
+      const endsAt = getServerNow() + 30000;
       handleGameState({
         mode: 'mist',
         mistEndsAt: endsAt
@@ -1971,7 +1994,7 @@
       }
       if (rtdb) {
         if (!isMistSprintActive) {
-          const now = Date.now();
+          const now = getServerNow();
           rtdb.ref('gameState').set({
             mode: 'mist',
             mistStartedAt: now,
@@ -1984,7 +2007,7 @@
       } else {
         handleGameState({
           mode: isMistSprintActive ? 'normal' : 'mist',
-          mistEndsAt: Date.now() + 30000
+          mistEndsAt: getServerNow() + 30000
         });
       }
     }
@@ -1995,9 +2018,15 @@
       const mistOdometer = document.getElementById('mistOdometerVal');
       const toggleText = document.getElementById('mistToggleText');
 
+      // 清除任何殘留的延遲封榜計時器，防止手動切回一般模式時產生競態
+      if (mistFinishTimeout) {
+        clearTimeout(mistFinishTimeout);
+        mistFinishTimeout = null;
+      }
+
       if (state.mode === 'mist') {
-        const endsAt = state.mistEndsAt || (Date.now() + 30000);
-        const remSec = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+        const endsAt = state.mistEndsAt || (getServerNow() + 30000);
+        const remSec = Math.max(0, Math.ceil((endsAt - getServerNow()) / 1000));
 
         if (remSec > 0) {
           isMistSprintActive = true;
@@ -2014,7 +2043,7 @@
 
           if (mistCountdownTimer) clearInterval(mistCountdownTimer);
           mistCountdownTimer = setInterval(() => {
-            const cur = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+            const cur = Math.max(0, Math.ceil((endsAt - getServerNow()) / 1000));
             if (mistTimer) mistTimer.textContent = String(cur);
             if (mistOdometer) {
               const total = getSortedTeams().reduce((sum, t) => sum + (t.meters || 0), 0);
@@ -2029,12 +2058,14 @@
                 document.body.classList.remove('mist-anonymous-mode');
                 if (shroud) shroud.classList.remove('active');
                 showGrandPodium();
-                setTimeout(() => {
+                mistFinishTimeout = setTimeout(() => {
+                  mistFinishTimeout = null;
                   if (isLocalSimActive) stopLocalSandboxSimulation();
                 }, 12000);
               } else {
                 // 正式比賽：保留 800ms 緩衝讓全場手機最後 1 秒的 flushCloudSync() 步數完全入帳後再封榜揭曉！
-                setTimeout(() => {
+                mistFinishTimeout = setTimeout(() => {
+                  mistFinishTimeout = null;
                   isMistSprintActive = false;
                   isRaceFinished = true;
                   document.body.classList.remove('mist-anonymous-mode');
@@ -2042,7 +2073,7 @@
                   if (rtdb) {
                     rtdb.ref('gameState').set({
                       mode: 'finished',
-                      finishedAt: Date.now()
+                      finishedAt: getServerNow()
                     }).catch(() => showGrandPodium());
                   } else {
                     showGrandPodium();
@@ -2064,7 +2095,8 @@
       if (shroud) shroud.classList.remove('active');
       if (toggleText) toggleText.textContent = '🌫️ 啟動 30 秒倒數衝刺';
 
-      if (state.mode === 'finished') {
+      if (state.mode === 'finished' || state.mode === 'mist') {
+        // state.mode === 'mist' 走到這裡代表 remSec <= 0（倒數已結束），直接顯示封榜頒獎台
         isRaceFinished = true;
         showGrandPodium();
       } else {
