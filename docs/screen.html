@@ -2023,15 +2023,31 @@
             if (cur <= 0) {
               clearInterval(mistCountdownTimer);
               mistCountdownTimer = null;
-              // 倒數結束：立即驅散迷霧，盛大升起前三名頒獎台！
-              document.body.classList.remove('mist-anonymous-mode');
-              if (shroud) shroud.classList.remove('active');
-              showGrandPodium();
               if (isLocalSimActive) {
-                // 本地模擬在頒獎台展示 12 秒後自動收回
+                // 本地安全演練：不寫入雲端，直接破霧升起頒獎台並在 12 秒後自動復原
+                isMistSprintActive = false;
+                document.body.classList.remove('mist-anonymous-mode');
+                if (shroud) shroud.classList.remove('active');
+                showGrandPodium();
                 setTimeout(() => {
                   if (isLocalSimActive) stopLocalSandboxSimulation();
                 }, 12000);
+              } else {
+                // 正式比賽：保留 800ms 緩衝讓全場手機最後 1 秒的 flushCloudSync() 步數完全入帳後再封榜揭曉！
+                setTimeout(() => {
+                  isMistSprintActive = false;
+                  isRaceFinished = true;
+                  document.body.classList.remove('mist-anonymous-mode');
+                  if (shroud) shroud.classList.remove('active');
+                  if (rtdb) {
+                    rtdb.ref('gameState').set({
+                      mode: 'finished',
+                      finishedAt: Date.now()
+                    }).catch(() => showGrandPodium());
+                  } else {
+                    showGrandPodium();
+                  }
+                }, 800);
               }
             }
           }, 1000);

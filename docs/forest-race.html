@@ -3107,7 +3107,10 @@
     }
 
     function flushCloudSync() {
-      syncThrottleTimer = null;
+      if (syncThrottleTimer) {
+        clearTimeout(syncThrottleTimer);
+        syncThrottleTimer = null;
+      }
       if (!rtdb || !currentUser || pendingSyncMeters <= 0) return;
       const metersToPush = pendingSyncMeters;
       pendingSyncMeters = 0;
@@ -3178,6 +3181,12 @@
         if (remainingSec > 0) {
           isMistSprintActive = true;
           isRaceFinished = false;
+          // 進入 30 秒迷霧衝刺：自動收起進行中的選擇題彈窗，讓賓客無干擾全力狂點！
+          const activeTriviaModal = document.getElementById('trivia-modal');
+          if (activeTriviaModal && activeTriviaModal.style.display === 'flex') {
+            activeTriviaModal.style.display = 'none';
+            isTriviaClickLocked = false;
+          }
           if (overlay) overlay.classList.add('active');
           if (banner) banner.classList.add('active');
           if (timerBadge) timerBadge.textContent = `${remainingSec}s`;
@@ -3220,6 +3229,12 @@
 
       if (state.mode === 'finished') {
         isRaceFinished = true;
+        flushCloudSync();
+        const activeTriviaModal = document.getElementById('trivia-modal');
+        if (activeTriviaModal && activeTriviaModal.style.display === 'flex') {
+          activeTriviaModal.style.display = 'none';
+          isTriviaClickLocked = false;
+        }
         if (runBtn) {
           runBtn.disabled = true;
           const textSpan = runBtn.querySelector('.blessing-btn-text');
@@ -3249,6 +3264,15 @@
     function triggerSprintFinish() {
       isMistSprintActive = false;
       isRaceFinished = true;
+      // 倒數 0 秒瞬間立即強制結算最後 1 秒內的殘餘步數至雲端！
+      flushCloudSync();
+
+      const activeTriviaModal = document.getElementById('trivia-modal');
+      if (activeTriviaModal && activeTriviaModal.style.display === 'flex') {
+        activeTriviaModal.style.display = 'none';
+        isTriviaClickLocked = false;
+      }
+
       const overlay = document.getElementById('mist-forest-overlay');
       const banner = document.getElementById('mist-sprint-banner');
       if (overlay) overlay.classList.remove('active');
@@ -3272,7 +3296,7 @@
 
       setTimeout(() => {
         renderAndShowAwardsModal();
-      }, 500);
+      }, 800);
     }
 
     function adminTriggerMistSprint() {
@@ -4638,10 +4662,13 @@
         team.meters += stepDistance;
       }
 
-      // 進度條累積：跑滿 TRIVIA_CYCLE_METERS (200m) 即可解鎖加碼選擇題
-      triviaProgressMeters += stepDistance;
-      const progressPct = Math.min(100, Math.floor((triviaProgressMeters / TRIVIA_CYCLE_METERS) * 100));
-      updateAnimalProgressBar(progressPct);
+      // 進度條累積：僅於一般賽跑累積解鎖加碼選擇題；最後 30 秒迷霧衝刺期間暫停彈題，全力無中斷狂點！
+      let progressPct = 0;
+      if (!isMist) {
+        triviaProgressMeters += stepDistance;
+        progressPct = Math.min(100, Math.floor((triviaProgressMeters / TRIVIA_CYCLE_METERS) * 100));
+        updateAnimalProgressBar(progressPct);
+      }
 
       saveAllState(); // 防抖儲存，不再每次點擊阻塞磁碟 I/O
       scheduleCloudSync(stepDistance);
@@ -4685,8 +4712,8 @@
         updateFocusLeaderboard();
       }
 
-      // 當動物跑到最右端 (100%)，觸發加碼選擇題！
-      if (progressPct >= 100) {
+      // 當動物跑到最右端 (100%) 且非迷霧最後衝刺期間，觸發加碼選擇題！
+      if (!isMist && progressPct >= 100) {
         setTimeout(() => {
           triggerObstacleEncounter('gift');
         }, 120);
@@ -4851,6 +4878,8 @@
     let pendingTriviaNitro = false;
 
     function triggerObstacleEncounter(source) {
+      // 迷霧 30 秒衝刺或已封榜期間絕不彈出選擇題，確保最後衝刺零干擾
+      if (isMistSprintActive || isRaceFinished) return;
       // 隨機抽選題目（包含新人自訂題庫與預設題庫）
       const activePool = getAllActiveTrivia();
       currentTrivia = activePool[Math.floor(Math.random() * activePool.length)];
