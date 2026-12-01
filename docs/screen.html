@@ -1279,6 +1279,187 @@
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
+
+    /* =========================================================
+       7. 入場 QR Code 巨幅投影彈窗 (敬酒即時掃碼參賽)
+       ========================================================= */
+    .qr-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 15, 10, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 32px;
+    }
+
+    .qr-popup-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .qr-popup-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(28px, 4vw, 56px);
+      max-width: min(92vw, 1260px);
+      padding: clamp(28px, 3.6vw, 52px);
+      border-radius: 36px;
+      background: linear-gradient(145deg, rgba(16, 35, 24, 0.97) 0%, rgba(10, 22, 16, 0.98) 100%);
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 60px rgba(250, 204, 21, 0.22);
+      transform: scale(0.92);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .qr-popup-overlay.active .qr-popup-card {
+      transform: scale(1);
+    }
+
+    .qr-popup-close-x {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .qr-popup-close-x:hover {
+      background: rgba(250, 204, 21, 0.25);
+      border-color: #facc15;
+      color: #fef08a;
+      transform: scale(1.06);
+    }
+
+    .qr-code-stage {
+      flex-shrink: 0;
+      width: clamp(280px, 46vh, 460px);
+      height: clamp(280px, 46vh, 460px);
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(250, 204, 21, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-code-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      color: #f8fafc;
+      min-width: 0;
+    }
+
+    .qr-wedding-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fde047;
+      font-size: clamp(0.88rem, 1.25vw, 1.08rem);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .qr-headline {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 28px rgba(250, 204, 21, 0.35);
+    }
+
+    .qr-headline span {
+      color: #fde047;
+    }
+
+    .qr-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .qr-step-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(1rem, 1.45vw, 1.28rem);
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 11px 18px;
+      border-radius: 16px;
+    }
+
+    .qr-step-icon {
+      font-size: 1.35em;
+      flex-shrink: 0;
+    }
+
+    .qr-prize-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.18), rgba(217, 119, 6, 0.12));
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fef08a;
+      font-size: clamp(0.9rem, 1.2vw, 1.08rem);
+      font-weight: 700;
+    }
+
+    .qr-footer-hint {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 2px;
+    }
+
+    .qr-url-code {
+      font-family: 'Montserrat', monospace;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
@@ -1403,8 +1584,53 @@
     </div>
   </div>
 
+  <!-- 5.5 入場 QR Code 巨幅掃碼彈窗 (供敬酒期間現場賓客掃描大螢幕加入遊戲) -->
+  <div class="qr-popup-overlay" id="screenQrOverlay" onclick="if(event.target === this) closeQrPopup()">
+    <div class="qr-popup-card" role="dialog" aria-modal="true" aria-label="森林動物大賽跑入場 QR Code">
+      <button class="qr-popup-close-x" onclick="closeQrPopup()" title="關閉 (Esc)">✕</button>
+
+      <div class="qr-code-stage" id="screenQrSvgMount">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 47 47" shape-rendering="crispEdges" aria-label="森林大賽跑入場 QR Code"><rect x="-4" y="-4" width="47" height="47" fill="#ffffff"/><path d="M1,1h7v1h-7zM12,1h1v1h-1zM14,1h1v1h-1zM16,1h1v1h-1zM18,1h2v1h-2zM21,1h1v1h-1zM23,1h1v1h-1zM25,1h1v1h-1zM31,1h7v1h-7zM1,2h1v1h-1zM7,2h1v1h-1zM11,2h6v1h-6zM18,2h1v1h-1zM20,2h1v1h-1zM23,2h1v1h-1zM26,2h4v1h-4zM31,2h1v1h-1zM37,2h1v1h-1zM1,3h1v1h-1zM3,3h3v1h-3zM7,3h1v1h-1zM9,3h1v1h-1zM11,3h2v1h-2zM14,3h2v1h-2zM17,3h1v1h-1zM19,3h4v1h-4zM25,3h1v1h-1zM27,3h3v1h-3zM31,3h1v1h-1zM33,3h3v1h-3zM37,3h1v1h-1zM1,4h1v1h-1zM3,4h3v1h-3zM7,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM15,4h2v1h-2zM18,4h1v1h-1zM20,4h1v1h-1zM23,4h1v1h-1zM25,4h5v1h-5zM31,4h1v1h-1zM33,4h3v1h-3zM37,4h1v1h-1zM1,5h1v1h-1zM3,5h3v1h-3zM7,5h1v1h-1zM9,5h3v1h-3zM13,5h1v1h-1zM15,5h1v1h-1zM17,5h1v1h-1zM19,5h3v1h-3zM24,5h3v1h-3zM29,5h1v1h-1zM31,5h1v1h-1zM33,5h3v1h-3zM37,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM13,6h1v1h-1zM16,6h2v1h-2zM19,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM25,6h5v1h-5zM31,6h1v1h-1zM37,6h1v1h-1zM1,7h7v1h-7zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM29,7h1v1h-1zM31,7h7v1h-7zM9,8h3v1h-3zM14,8h3v1h-3zM24,8h2v1h-2zM29,8h1v1h-1zM1,9h1v1h-1zM3,9h5v1h-5zM11,9h3v1h-3zM16,9h1v1h-1zM19,9h5v1h-5zM25,9h3v1h-3zM31,9h5v1h-5zM2,10h4v1h-4zM8,10h2v1h-2zM13,10h1v1h-1zM16,10h2v1h-2zM26,10h1v1h-1zM29,10h2v1h-2zM32,10h1v1h-1zM35,10h2v1h-2zM1,11h1v1h-1zM3,11h1v1h-1zM5,11h7v1h-7zM13,11h1v1h-1zM18,11h1v1h-1zM21,11h2v1h-2zM24,11h2v1h-2zM27,11h3v1h-3zM31,11h2v1h-2zM34,11h4v1h-4zM1,12h5v1h-5zM9,12h1v1h-1zM12,12h2v1h-2zM17,12h1v1h-1zM22,12h3v1h-3zM32,12h1v1h-1zM37,12h1v1h-1zM1,13h4v1h-4zM6,13h2v1h-2zM9,13h2v1h-2zM13,13h2v1h-2zM18,13h2v1h-2zM23,13h4v1h-4zM28,13h1v1h-1zM30,13h2v1h-2zM33,13h1v1h-1zM35,13h3v1h-3zM1,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM9,14h1v1h-1zM14,14h2v1h-2zM17,14h6v1h-6zM24,14h1v1h-1zM26,14h1v1h-1zM29,14h2v1h-2zM32,14h1v1h-1zM1,15h2v1h-2zM7,15h1v1h-1zM10,15h2v1h-2zM13,15h6v1h-6zM22,15h1v1h-1zM28,15h1v1h-1zM31,15h4v1h-4zM36,15h2v1h-2zM2,16h3v1h-3zM6,16h1v1h-1zM10,16h1v1h-1zM12,16h1v1h-1zM14,16h1v1h-1zM17,16h3v1h-3zM21,16h3v1h-3zM30,16h1v1h-1zM32,16h2v1h-2zM36,16h2v1h-2zM4,17h2v1h-2zM7,17h1v1h-1zM11,17h2v1h-2zM14,17h4v1h-4zM22,17h1v1h-1zM26,17h3v1h-3zM30,17h2v1h-2zM33,17h1v1h-1zM35,17h3v1h-3zM1,18h3v1h-3zM6,18h1v1h-1zM8,18h3v1h-3zM12,18h1v1h-1zM14,18h3v1h-3zM18,18h2v1h-2zM21,18h1v1h-1zM23,18h1v1h-1zM25,18h3v1h-3zM29,18h2v1h-2zM32,18h1v1h-1zM36,18h1v1h-1zM7,19h1v1h-1zM12,19h1v1h-1zM16,19h2v1h-2zM20,19h1v1h-1zM23,19h1v1h-1zM26,19h4v1h-4zM31,19h1v1h-1zM33,19h2v1h-2zM36,19h2v1h-2zM5,20h1v1h-1zM8,20h1v1h-1zM12,20h2v1h-2zM16,20h1v1h-1zM20,20h4v1h-4zM25,20h1v1h-1zM28,20h1v1h-1zM34,20h1v1h-1zM37,20h1v1h-1zM1,21h1v1h-1zM3,21h1v1h-1zM7,21h1v1h-1zM10,21h2v1h-2zM15,21h2v1h-2zM18,21h1v1h-1zM20,21h1v1h-1zM26,21h3v1h-3zM30,21h2v1h-2zM33,21h3v1h-3zM3,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM17,22h1v1h-1zM19,22h3v1h-3zM24,22h1v1h-1zM29,22h1v1h-1zM34,22h1v1h-1zM2,23h1v1h-1zM7,23h1v1h-1zM9,23h2v1h-2zM13,23h1v1h-1zM15,23h3v1h-3zM19,23h1v1h-1zM23,23h1v1h-1zM25,23h1v1h-1zM27,23h8v1h-8zM36,23h2v1h-2zM1,24h2v1h-2zM4,24h2v1h-2zM9,24h1v1h-1zM11,24h1v1h-1zM14,24h1v1h-1zM16,24h1v1h-1zM21,24h1v1h-1zM25,24h1v1h-1zM29,24h1v1h-1zM31,24h3v1h-3zM36,24h2v1h-2zM2,25h1v1h-1zM4,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM12,25h1v1h-1zM15,25h2v1h-2zM19,25h1v1h-1zM21,25h8v1h-8zM31,25h3v1h-3zM35,25h2v1h-2zM1,26h3v1h-3zM5,26h2v1h-2zM8,26h2v1h-2zM16,26h2v1h-2zM29,26h1v1h-1zM32,26h1v1h-1zM35,26h1v1h-1zM1,27h1v1h-1zM4,27h4v1h-4zM9,27h4v1h-4zM15,27h1v1h-1zM21,27h1v1h-1zM23,27h6v1h-6zM32,27h2v1h-2zM35,27h3v1h-3zM1,28h1v1h-1zM6,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM17,28h1v1h-1zM22,28h3v1h-3zM27,28h1v1h-1zM30,28h4v1h-4zM36,28h1v1h-1zM1,29h1v1h-1zM3,29h3v1h-3zM7,29h1v1h-1zM9,29h2v1h-2zM12,29h1v1h-1zM14,29h2v1h-2zM18,29h1v1h-1zM23,29h14v1h-14zM9,30h1v1h-1zM11,30h1v1h-1zM17,30h8v1h-8zM26,30h1v1h-1zM28,30h2v1h-2zM33,30h2v1h-2zM1,31h7v1h-7zM11,31h1v1h-1zM13,31h6v1h-6zM21,31h2v1h-2zM25,31h1v1h-1zM27,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM35,31h3v1h-3zM1,32h1v1h-1zM7,32h1v1h-1zM9,32h3v1h-3zM15,32h1v1h-1zM17,32h3v1h-3zM21,32h3v1h-3zM27,32h1v1h-1zM29,32h1v1h-1zM33,32h2v1h-2zM36,32h2v1h-2zM1,33h1v1h-1zM3,33h3v1h-3zM7,33h1v1h-1zM9,33h2v1h-2zM13,33h1v1h-1zM15,33h3v1h-3zM22,33h1v1h-1zM25,33h9v1h-9zM35,33h3v1h-3zM1,34h1v1h-1zM3,34h3v1h-3zM7,34h1v1h-1zM9,34h1v1h-1zM11,34h1v1h-1zM16,34h1v1h-1zM18,34h2v1h-2zM21,34h3v1h-3zM25,34h2v1h-2zM28,34h4v1h-4zM33,34h1v1h-1zM36,34h1v1h-1zM1,35h1v1h-1zM3,35h3v1h-3zM7,35h1v1h-1zM9,35h1v1h-1zM13,35h6v1h-6zM20,35h1v1h-1zM23,35h1v1h-1zM25,35h1v1h-1zM29,35h1v1h-1zM34,35h2v1h-2zM37,35h1v1h-1zM1,36h1v1h-1zM7,36h1v1h-1zM10,36h2v1h-2zM14,36h1v1h-1zM16,36h1v1h-1zM19,36h5v1h-5zM27,36h1v1h-1zM29,36h2v1h-2zM33,36h1v1h-1zM37,36h1v1h-1zM1,37h7v1h-7zM9,37h1v1h-1zM12,37h2v1h-2zM15,37h2v1h-2zM18,37h1v1h-1zM20,37h1v1h-1zM23,37h2v1h-2zM26,37h2v1h-2zM30,37h2v1h-2zM33,37h5v1h-5z" fill="#000000"/></svg>
+      </div>
+
+      <div class="qr-info-col">
+        <div class="qr-wedding-pill">🌲 Barry &amp; Winnie · 12/12 森林動物大賽跑</div>
+        <h2 class="qr-headline">手機掃描 <span>QR Code</span><br>馬上加入動物賽跑！</h2>
+
+        <div class="qr-steps-list">
+          <div class="qr-step-row">
+            <span class="qr-step-icon">📱</span>
+            <span>開啟手機相機對準左側 QR Code 立即入場</span>
+          </div>
+          <div class="qr-step-row">
+            <span class="qr-step-icon">🐾</span>
+            <span>輸入真實姓名 · 挑選你的專屬動物陣營</span>
+          </div>
+          <div class="qr-step-row">
+            <span class="qr-step-icon">🔥</span>
+            <span>瘋狂點擊幫陣營狂飆衝刺 · 搶前三名拿大獎！</span>
+          </div>
+        </div>
+
+        <div class="qr-prize-strip">
+          <span>🥇 冠軍：相框藍芽音響</span>
+          <span>🥈 亞軍：聖誕樹擴香禮盒</span>
+          <span>🥉 季軍：多肉植物</span>
+        </div>
+
+        <div class="qr-footer-hint">
+          <span class="qr-url-code" style="white-space:nowrap;">bringbowl.github.io/wedding-engagement/forest-race.html</span>
+          <span style="white-space:nowrap; color:#cbd5e1;">✨ 免下載 APP · 掃碼即玩</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 6. 浮動操作工具列 (Hover 顯現) -->
   <div class="screen-toolbar">
+    <button class="tool-btn" id="qrToggleBtn" onclick="toggleQrPopup()" style="border-color: #facc15; color: #fef08a;">
+      <span>📱</span> <span id="qrToggleText">顯示入場 QR Code (Q)</span>
+    </button>
     <button class="tool-btn" id="audioBtn" onclick="toggleAudio()">
       <span>🎵</span> <span id="audioText">播放大自然與氛圍音</span>
     </button>
@@ -2031,6 +2257,7 @@
         if (remSec > 0) {
           isMistSprintActive = true;
           isRaceFinished = false;
+          closeQrPopup();
           closeGrandPodium();
           document.body.classList.add('mist-anonymous-mode');
           if (shroud) shroud.classList.add('active');
@@ -2348,8 +2575,40 @@
     }
 
     // =========================================================
-    // 7. 工具列功能 (全螢幕 + 大自然木吉他合成器)
+    // 7. 工具列功能 (入場 QR Code 彈窗 + 全螢幕 + 大自然木吉他合成器)
     // =========================================================
+    function openQrPopup() {
+      const overlay = document.getElementById('screenQrOverlay');
+      const btnText = document.getElementById('qrToggleText');
+      if (overlay) overlay.classList.add('active');
+      if (btnText) btnText.textContent = '關閉入場 QR Code (Q)';
+    }
+
+    function closeQrPopup() {
+      const overlay = document.getElementById('screenQrOverlay');
+      const btnText = document.getElementById('qrToggleText');
+      if (overlay) overlay.classList.remove('active');
+      if (btnText) btnText.textContent = '顯示入場 QR Code (Q)';
+    }
+
+    function toggleQrPopup() {
+      const overlay = document.getElementById('screenQrOverlay');
+      if (overlay && overlay.classList.contains('active')) {
+        closeQrPopup();
+      } else {
+        openQrPopup();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'q' || e.key === 'Q') {
+        toggleQrPopup();
+      } else if (e.key === 'Escape') {
+        closeQrPopup();
+      }
+    });
+
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(err => {
@@ -2437,12 +2696,14 @@
       renderBroadcastScreen();
       requestScreenWakeLock();
 
-      // 檢查是否由 URL 帶入演練模式 (例如 screen.html?demo=1 或 ?test=1)
+      // 檢查是否由 URL 帶入演練模式 (例如 screen.html?demo=1 或 ?test=1) 或自動顯示 QR Code (?qr=1)
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('demo') === '1' || urlParams.get('test') === '1' || urlParams.get('sandbox') === '1') {
         setTimeout(() => {
           startLocalSandboxSimulation();
         }, 600);
+      } else if (urlParams.get('qr') === '1') {
+        openQrPopup();
       }
     });
   </script>
