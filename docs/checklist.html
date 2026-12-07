@@ -507,7 +507,7 @@
       <button class="filter-chip" data-filter="amy">🎬 婚顧主持 (Amy)</button>
       <button class="filter-chip" data-filter="sound">🎛️ 音響燈光</button>
       <button class="filter-chip" data-filter="photo">📷 婚攝婚錄 (水牛/萊玥)</button>
-      <button class="filter-chip" data-filter="mua">💄 新秘 (妃妃團隊)</button>
+      <button class="filter-chip" data-filter="mua">💄 新秘 (妃妃/伴娘化妝師)</button>
     </div>
   </div>
 
@@ -528,373 +528,418 @@
   <!-- Checklist Container -->
   <div id="checklist-container">
 
-    <!-- Section 1: 出發前物資裝箱 -->
+    <!-- Section 1: 前一天 ＆ 出發前物資裝箱 -->
     <section class="sec-card" data-sec="1">
       <div class="sec-head" onclick="toggleSection(this)">
-        <span class="sec-badge">出發前</span>
+        <span class="sec-badge">前一天 / 出發前</span>
         <div class="sec-title-wrap">
-          <span class="sec-zh">出發前物資裝箱與點收（帶齊才出門）</span>
-          <span class="sec-en">BEFORE LEAVING &middot; INVENTORY CHECK</span>
+          <span class="sec-zh">婚前一日預備 ＆ 出發前物資點收</span>
+          <span class="sec-en">DAY BEFORE (12/11) &middot; INVENTORY CHECK</span>
         </div>
-        <span class="sec-stat" data-sec-stat>0/14</span>
+        <span class="sec-stat" data-sec-stat>0/16</span>
         <span class="sec-arrow">▾</span>
       </div>
       <div class="items-list">
+        <div class="item-subgroup">前一天（12/11）必完成預備</div>
+        <label class="check-item" data-owner="couple">
+          <input type="checkbox" data-id="pre-1">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">預訂 12/12 晨間早餐與吸管飲品（新人、雙方主婚人、伴郎伴娘、妃妃團隊＆伴娘化妝師）</div>
+            <div class="item-desc">前一天先訂好並確認送達或取餐方式，飲品務必附吸管以免弄花妝容。</div>
+          </div>
+          <span class="role-badge role-couple">新郎新娘</span>
+        </label>
+        <label class="check-item" data-owner="chief">
+          <input type="checkbox" data-id="pre-2">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">大額現金尾款防盜背包 ＆ 工作人員紅包袋全數分裝完畢</div>
+            <div class="item-desc">阿沐尾款（約40萬）＋各廠商尾款紅包與工作人員感謝紅包（攝影、錄影、新秘、伴娘化妝師、主持、音控、伴郎伴娘等）標記封妥，專人貼身保管。</div>
+          </div>
+          <span class="role-badge role-chief">總召</span>
+        </label>
+
         <div class="item-subgroup">新人行頭與重要儀式物件</div>
         <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-1">
+          <input type="checkbox" data-id="pre-3">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">結婚對戒與戒指盒（交由伴郎隨身保管）</div>
-            <div class="item-desc">求婚戒與結婚對戒，出門前再次確認盒內戒指在位。</div>
+            <div class="item-title">結婚對戒與戒指盒（到場後交由伴郎隨身保管）</div>
+            <div class="item-desc">出門前再次打開確認盒內兩只結婚對戒都在位。</div>
           </div>
           <span class="role-badge role-couple">新郎新娘</span>
         </label>
         <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-2">
+          <input type="checkbox" data-id="pre-4">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">雙方誓詞卡／精緻誓言本（新郎、新娘各一，已下訂 ✅）</div>
-            <div class="item-desc">精緻誓言本已下訂，誓詞寫完直接手寫或列印謄入，證婚時手持宣讀。</div>
+            <div class="item-title">雙方誓詞卡／精緻誓言本（新郎、新娘各一）</div>
+            <div class="item-desc">誓詞謄寫完成放入誓言本，一進證婚時手持宣讀。</div>
           </div>
           <span class="role-badge role-couple">新郎新娘</span>
         </label>
         <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-3">
+          <input type="checkbox" data-id="pre-5">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">新娘三套禮服 ＆ 新郎西裝（含品位室第 3 套西裝已試穿定案 ✅）</div>
-            <div class="item-desc">① 晨光白紗 ② 二進水藍色晚禮服 ③ 三進送客澎裙；新郎品位室西裝已試穿定案（預約婚前當週取件）。</div>
+            <div class="item-title">新娘三套禮服 ＆ 新郎西裝（含配件、婚鞋）</div>
+            <div class="item-desc">① 一進白紗 ② 二進水藍色晚禮服 ③ 三進送客澎裙；新郎品位室西裝、皮鞋與領結備齊。</div>
           </div>
           <span class="role-badge role-couple">新郎新娘</span>
         </label>
-        <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-4">
+        <label class="check-item" data-owner="bridesmaid">
+          <input type="checkbox" data-id="pre-6">
           <span class="custom-box"></span>
           <div class="item-content">
             <div class="item-title">新娘隨身急救包（NuBra、雙面膠、別針、彎頭吸管、止痛藥、防磨貼）</div>
-            <div class="item-desc">由伴娘貼身隨行攜帶，保護妝髮防走光。</div>
+            <div class="item-desc">由伴娘（文魚、Linda）貼身隨行攜帶，保護妝髮與防磨腳。</div>
           </div>
           <span class="role-badge role-bridesmaid">伴娘</span>
         </label>
-
-        <div class="item-subgroup">全場禮物、道具與大額現金</div>
         <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-5">
+          <input type="checkbox" data-id="pre-7">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">全場位上禮：罐頭豬 LuLu 動物森林派對萌粒（配合 28 桌已下訂 ✅）</div>
-            <div class="item-desc">依全場 28 桌賓客規格下訂備足，到場後由接待人員逐桌擺放至每位賓客席前。</div>
+            <div class="item-title">一進新郎、伴郎 ＆ 男性主婚人肩膀磁吸動物玩偶</div>
+            <div class="item-desc">確認玩偶與強力磁鐵底片配對齊全（一進使用，二進熱舞不配戴）。</div>
           </div>
           <span class="role-badge role-couple">新郎新娘</span>
-        </label>
-        <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-6">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">活動獲獎獎品（森林動物賽跑獲勝獎品，共 15 份裝箱）</div>
-            <div class="item-desc">森林賽跑前三名陣營獎品共 15 份：冠軍相框藍芽音響×5、亞軍聖誕樹擴香禮盒×5、季軍多肉植物×5（Kahoot 已取消免備）。</div>
-          </div>
-          <span class="role-badge role-couple">新郎新娘</span>
-        </label>
-        <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-7">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">一進伴郎 ＆ 主婚人肩膀磁吸動物玩偶 ＆ 二進熱舞造型墨鏡 × 6 副</div>
-            <div class="item-desc">一進伴郎（Ollie、2千）與雙方主婚人佩戴超萌磁吸玩偶亮相；二進 6 人 K-POP 熱舞墨鏡備妥。</div>
-          </div>
-          <span class="role-badge role-couple">新郎新娘</span>
-        </label>
-        <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-8">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">送客喜糖（品項新人思考中，待定）</div>
-            <div class="item-desc">新人自備送客喜糖（品項待定），阿沐會館提供喜糖提籃。</div>
-          </div>
-          <span class="role-badge role-couple">新郎新娘</span>
-        </label>
-        <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-9">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">大額現金尾款保管專用防盜背包（阿沐約40萬 ＋ 廠商尾款紅包）</div>
-            <div class="item-desc">大額新鈔已封妥，指定總召或核心家長專人貼身保管不離手。</div>
-          </div>
-          <span class="role-badge role-chief">總召</span>
         </label>
 
-        <div class="item-subgroup">接待與文宣道具箱</div>
-        <label class="check-item" data-owner="reception">
-          <input type="checkbox" data-id="item-10">
+        <div class="item-subgroup">全場禮物、桌次文宣與接待道具箱</div>
+        <label class="check-item" data-owner="couple">
+          <input type="checkbox" data-id="pre-8">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">禮金簿 2~3 本、計算機 2 台、紅筆/原子筆/簽名筆數支</div>
-            <div class="item-desc">禮金桌點收核心用具，裝於透明文具盒。</div>
+            <div class="item-title">全場位上禮：罐頭豬 LuLu 動物森林派對萌粒（對應 27 桌全場數量）</div>
+            <div class="item-desc">1 主桌 ＋ 26 植栽花名客桌（共 27 實桌），到場後逐桌擺放至每位賓客席前。</div>
           </div>
-          <span class="role-badge role-reception">禮金接待</span>
-        </label>
-        <label class="check-item" data-owner="reception">
-          <input type="checkbox" data-id="item-11">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">紙本喜帖 Demo 樣張（2~3 份）＋ 謝卡 ＋ 年輪木片立體投入相框（已下訂 ✅）</div>
-            <div class="item-desc">展示於接待桌供賓客欣賞索取與簽到投入祝福。</div>
-          </div>
-          <span class="role-badge role-reception">禮金接待</span>
+          <span class="role-badge role-couple">新郎新娘</span>
         </label>
         <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-12">
+          <input type="checkbox" data-id="pre-9">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">寶可夢／森林動物玩偶佈置公仔（已下訂 ✅）</div>
-            <div class="item-desc">已下訂完成，供背板木樁與相本桌陳列點綴童話森林氛圍。</div>
+            <div class="item-title">森林動物賽跑前三名獎品（共 15 份裝箱）</div>
+            <div class="item-desc">冠軍相框藍芽音響×5、亞軍聖誕樹擴香禮盒×5、季軍多肉植物×5。</div>
+          </div>
+          <span class="role-badge role-couple">新郎新娘</span>
+        </label>
+        <label class="check-item" data-owner="couple">
+          <input type="checkbox" data-id="pre-10">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">喜糖（新人自備，會館提供喜糖提籃）</div>
+            <div class="item-desc">裝箱帶至會場，交由接待人員於送客前倒入提籃備用。</div>
+          </div>
+          <span class="role-badge role-couple">新郎新娘</span>
+        </label>
+        <label class="check-item" data-owner="couple">
+          <input type="checkbox" data-id="pre-11">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">A2 手繪植物花名座位圖看板 ＆ 12/12 主桌個人對折桌卡（10 張＋2 備用）</div>
+            <div class="item-desc">A2 座位圖擺放於入口收禮處旁；主桌桌卡 10 位實名皆已印製（林碧霞外婆附素食標）。</div>
           </div>
           <span class="role-badge role-couple">新郎新娘</span>
         </label>
         <label class="check-item" data-owner="reception">
-          <input type="checkbox" data-id="item-13">
+          <input type="checkbox" data-id="pre-12">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">喜餅補發名冊（中西式需補送親友清單）</div>
-            <div class="item-desc">若有當日補發喜餅，清冊需預先核對完畢。</div>
+            <div class="item-title">禮金桌文具盒（禮金簿 2~3 本、計算機 2 台、紅筆/原子筆/簽名筆、備用紅包袋）</div>
+            <div class="item-desc">點收禮金與賓客簽到核心用具，集中裝於透明文具盒。</div>
           </div>
           <span class="role-badge role-reception">禮金接待</span>
         </label>
-        <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-14">
+        <label class="check-item" data-owner="reception">
+          <input type="checkbox" data-id="pre-13">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">工作人員紅包袋（攝影、錄影、新秘、主持、音控、伴郎伴娘等）</div>
-            <div class="item-desc">當日感謝禮金，由總召掌握發放時機。</div>
+            <div class="item-title">紙本喜帖 Demo 樣張（2~3 份）＋ 謝卡 ＋ 年輪木片立體簽到相框</div>
+            <div class="item-desc">陳列於迎賓簽到桌供賓客欣賞、索取與投入簽名木片祝福。</div>
           </div>
-          <span class="role-badge role-chief">總召</span>
+          <span class="role-badge role-reception">禮金接待</span>
+        </label>
+        <label class="check-item" data-owner="couple">
+          <input type="checkbox" data-id="pre-14">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">寶可夢／森林動物玩偶佈置公仔</div>
+            <div class="item-desc">供背板木樁與相本桌陳列，點綴童話森林氛圍。</div>
+          </div>
+          <span class="role-badge role-couple">新郎新娘</span>
+        </label>
+        <label class="check-item" data-owner="reception">
+          <input type="checkbox" data-id="pre-15">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">喜餅補發名冊 ＆ 賓客查桌平板／筆電（已存好 Google 試算表與群組稱謂座位圖）</div>
+            <div class="item-desc">確認補發喜餅清單無誤，平板充飽電方便現場秒查 27 桌桌次。</div>
+          </div>
+          <span class="role-badge role-reception">禮金接待</span>
+        </label>
+        <label class="check-item" data-owner="sound">
+          <input type="checkbox" data-id="pre-16">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">影音檔案與備份隨身碟（開場影片、成長影片、一進歌單、二進 2分59秒串燒 MP3）</div>
+            <div class="item-desc">確認筆電與隨身碟皆備妥最新檔案，並確認大螢幕筆電電源變壓器帶齊。</div>
+          </div>
+          <span class="role-badge role-sound">音響燈光</span>
         </label>
       </div>
     </section>
 
-    <!-- Section 2: 10:00~10:45 阿沐到場報到與晨光準備 -->
+    <!-- Section 2: 06:00~09:40 新郎家晨間開妝與出發 -->
     <section class="sec-card" data-sec="2">
       <div class="sec-head" onclick="toggleSection(this)">
-        <span class="sec-badge">10:00</span>
+        <span class="sec-badge">06:00</span>
         <div class="sec-title-wrap">
-          <span class="sec-zh">阿沐到場報到與晨光準備（10:00–10:45）</span>
-          <span class="sec-en">ARRIVAL & MORNING PREPARATION</span>
-        </div>
-        <span class="sec-stat" data-sec-stat>0/8</span>
-        <span class="sec-arrow">▾</span>
-      </div>
-      <div class="items-list">
-        <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-15">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">阿沐開放入場！新人、新秘、水牛、萊玥、伴郎伴娘、總召準時抵達會館</div>
-            <div class="item-desc">中壢阿沐延平路二段 371 號，新娘房就位，卸下物資箱。</div>
-          </div>
-          <span class="role-badge role-chief">總召</span>
-        </label>
-        <label class="check-item" data-owner="mua">
-          <input type="checkbox" data-id="item-16">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">新秘妃妃團隊（1老師＋2助理）進新娘房更衣梳化與戴頭紗</div>
-            <div class="item-desc">完成婉錡白紗定妝與髮型、男方親友妝容對點。</div>
-          </div>
-          <span class="role-badge role-mua">新娘秘書</span>
-        </label>
-        <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-17">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">新郎西裝著裝整燙、佩戴磁吸玩偶</div>
-            <div class="item-desc">聖明完成帥氣晨光西裝造型，等待 10:45 First Look。</div>
-          </div>
-          <span class="role-badge role-couple">新郎新娘</span>
-        </label>
-        <label class="check-item" data-owner="bridesmaid">
-          <input type="checkbox" data-id="item-18">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">伴娘（文魚、Linda）著鼠尾草綠/暖香檳金禮服就位、協助新娘</div>
-            <div class="item-desc">協助白紗裙襬整理、隨身急救包備妥。</div>
-          </div>
-          <span class="role-badge role-bridesmaid">伴娘</span>
-        </label>
-        <label class="check-item" data-owner="groomsman">
-          <input type="checkbox" data-id="item-19">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">伴郎（Ollie、2千）與主婚人西裝整燙、肩膀磁吸動物玩偶試戴固定</div>
-            <div class="item-desc">一進佩戴可愛動物磁吸玩偶亮相（強力磁鐵底片不傷西裝），妥善保管戒指盒。</div>
-          </div>
-          <span class="role-badge role-groomsman">伴郎</span>
-        </label>
-        <label class="check-item" data-owner="photo">
-          <input type="checkbox" data-id="item-20">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">水牛（平面雙機）與萊玥（動態雙機）架設器材，開拍靜物特寫</div>
-            <div class="item-desc">拍攝婚戒、喜帖長卡、白紗懸掛、LuLu豬萌粒等細節。</div>
-          </div>
-          <span class="role-badge role-photo">婚攝婚錄</span>
-        </label>
-        <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-21">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">工作人員便當清點發放（已全數確認共 14 份）</div>
-            <div class="item-desc">平面攝影2、動態攝影2、新秘3、現場佈置5、主持1、音控1；11:00 彩排前讓大家先吃飽備戰。</div>
-          </div>
-          <span class="role-badge role-chief">總召</span>
-        </label>
-        <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-22">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">花藝組配送簽收（女方主婚人手腕花×2，貳月 / 蘿蒔花藝專人直送新娘房）</div>
-            <div class="item-desc">女方主婚人手腕花×2（新郎、伴郎、男性主婚人佩戴磁吸玩偶，新娘無捧花）。</div>
-          </div>
-          <span class="role-badge role-chief">總召</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- Section 3: 10:45~11:00 新娘房 First Look -->
-    <section class="sec-card" data-sec="3">
-      <div class="sec-head" onclick="toggleSection(this)">
-        <span class="sec-badge">10:45</span>
-        <div class="sec-title-wrap">
-          <span class="sec-zh">新娘房 First Look 浪漫相見（10:45–11:00）</span>
-          <span class="sec-en">FIRST LOOK & BOUQUET PRESENTATION</span>
-        </div>
-        <span class="sec-stat" data-sec-stat>0/4</span>
-        <span class="sec-arrow">▾</span>
-      </div>
-      <div class="items-list">
-        <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-23">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">新郎手持鮮花捧花輕敲房門，First Look 感動相見！</div>
-            <div class="item-desc">取代闖關奔波！聖明第一眼見到白紗婉錡，深情獻上捧花、擁抱親吻。</div>
-          </div>
-          <span class="role-badge role-couple">新郎新娘</span>
-        </label>
-        <label class="check-item" data-owner="photo">
-          <input type="checkbox" data-id="item-24">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">水牛與萊玥捕捉 First Look 真情落淚與驚喜特寫鏡頭</div>
-            <div class="item-desc">記錄兩人最真實動容的眼神與捧花交接時刻。</div>
-          </div>
-          <span class="role-badge role-photo">婚攝婚錄</span>
-        </label>
-        <label class="check-item" data-owner="bridesmaid">
-          <input type="checkbox" data-id="item-25">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">伴郎伴娘新娘房內溫馨大合照、拍攝晨光精緻類婚紗</div>
-            <div class="item-desc">6 人好友齊聚狂拍，不慌不忙優雅迎戰午宴！</div>
-          </div>
-          <span class="role-badge role-bridesmaid">伴娘</span>
-        </label>
-        <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-26">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">提醒雙方主婚人 10:55 於宴會廳集合準備 11:00 總彩排</div>
-            <div class="item-desc">男女方父母引導入場走位位置。</div>
-          </div>
-          <span class="role-badge role-chief">總召</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- Section 4: 11:00~11:25 午宴進場總彩排 -->
-    <section class="sec-card" data-sec="4">
-      <div class="sec-head" onclick="toggleSection(this)">
-        <span class="sec-badge">11:00</span>
-        <div class="sec-title-wrap">
-          <span class="sec-zh">午宴進場總彩排【🔒 時間不能動】（11:00–11:25）</span>
-          <span class="sec-en">GRAND REHEARSAL & HARDWARE TEST</span>
+          <span class="sec-zh">新郎家晨間開妝 ＆ 全員出發（06:00–09:40）</span>
+          <span class="sec-en">MORNING PREP AT GROOM'S HOME &middot; DEPART 09:40</span>
         </div>
         <span class="sec-stat" data-sec-stat>0/6</span>
         <span class="sec-arrow">▾</span>
       </div>
       <div class="items-list">
-        <label class="check-item" data-owner="amy">
-          <input type="checkbox" data-id="item-27">
+        <label class="check-item" data-owner="couple">
+          <input type="checkbox" data-id="morn-1">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">Amy 婚顧帶領進場走位彩排（一進 ➔ 舞台交手與雙方爸爸致詞 ➔ 證婚 ➔ 家庭牽手舉杯）</div>
-            <div class="item-desc">走道不擁擠（伴郎伴娘2對 ➔ 男方爸媽2人 ➔ 女方爸媽2人 ➔ 新郎1人 ➔ 新娘1人白紗拖尾），新娘登台先經爸媽交手致詞，證婚戴戒後六人緊緊牽手大舉杯。</div>
+            <div class="item-title">06:00 新娘 ＆ 新娘主婚人（爸爸、媽媽）抵達新郎家</div>
+            <div class="item-desc">帶齊禮服、婚鞋、急救包與個人物品就位，準備開妝。</div>
+          </div>
+          <span class="role-badge role-couple">新郎新娘</span>
+        </label>
+        <label class="check-item" data-owner="mua">
+          <input type="checkbox" data-id="morn-2">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">06:15 新秘「妃妃團隊」抵達新郎家開妝</div>
+            <div class="item-desc">負責新郎、新娘與雙方媽媽（男方媽媽、女方媽媽）共 4 位妝髮造型。</div>
+          </div>
+          <span class="role-badge role-mua">新娘秘書</span>
+        </label>
+        <label class="check-item" data-owner="mua">
+          <input type="checkbox" data-id="morn-3">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">06:30 伴娘化妝師抵達新郎家開妝（伴娘文魚、Linda）</div>
+            <div class="item-desc">伴娘同步完成妝髮造型，確保 09:30 前全員完妝。</div>
+          </div>
+          <span class="role-badge role-mua">新娘秘書</span>
+        </label>
+        <label class="check-item" data-owner="couple">
+          <input type="checkbox" data-id="morn-4">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">分發晨間早餐與吸管飲品（前一天已預訂）</div>
+            <div class="item-desc">趁梳化空檔讓新人、雙方父母、伴郎伴娘及兩組化妝師先吃飽墊胃。</div>
+          </div>
+          <span class="role-badge role-couple">新郎新娘</span>
+        </label>
+        <label class="check-item" data-owner="chief">
+          <input type="checkbox" data-id="morn-5">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">09:20 出發前物資全數上車清點</div>
+            <div class="item-desc">再次確認對戒、誓言本、三套禮服、西裝、位上禮、獎品 15 份、喜糖、A2 座位圖、主桌桌卡、現金背包皆已上車。</div>
+          </div>
+          <span class="role-badge role-chief">總召</span>
+        </label>
+        <label class="check-item" data-owner="couple">
+          <input type="checkbox" data-id="morn-6">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">09:40 全員自新郎家準時出發前往阿沐會館！</div>
+            <div class="item-desc">車程約 20 分鐘，預計 10:00 準時抵達桃園市平鎮區延平路二段 371 號（Amour 阿沐）。</div>
+          </div>
+          <span class="role-badge role-couple">新郎新娘</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Section 3: 10:00~11:00 阿沐 E 廳報到、換裝與開拍 -->
+    <section class="sec-card" data-sec="3">
+      <div class="sec-head" onclick="toggleSection(this)">
+        <span class="sec-badge">10:00</span>
+        <div class="sec-title-wrap">
+          <span class="sec-zh">阿沐 E 廳報到、換裝 ＆ 攝影錄影就位（10:00–11:00）</span>
+          <span class="sec-en">VENUE ARRIVAL &middot; DRESSING &middot; PHOTO / VIDEO</span>
+        </div>
+        <span class="sec-stat" data-sec-stat>0/8</span>
+        <span class="sec-arrow">▾</span>
+      </div>
+      <div class="items-list">
+        <label class="check-item" data-owner="chief">
+          <input type="checkbox" data-id="arr-1">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">10:00 全員抵達阿沐 E 廳！工作人員（總召、接待、伴郎伴娘、Amy、水牛）報到卸貨</div>
+            <div class="item-desc">新人與禮服進新娘房，接待／佈置物資卸至 E 廳收禮處與舞台旁備品區。</div>
+          </div>
+          <span class="role-badge role-chief">總召</span>
+        </label>
+        <label class="check-item" data-owner="mua">
+          <input type="checkbox" data-id="arr-2">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">10:00 妃妃團隊協助新娘換穿白紗、戴頭紗與最後定妝</div>
+            <div class="item-desc">已於新郎家完成妝髮，到場後從容更換一進白紗與配件微調。</div>
+          </div>
+          <span class="role-badge role-mua">新娘秘書</span>
+        </label>
+        <label class="check-item" data-owner="bridesmaid">
+          <input type="checkbox" data-id="arr-3">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">10:00 伴娘（文魚、Linda）著伴娘服就位，貼身協助新娘</div>
+            <div class="item-desc">協助整理白紗裙襬，隨身攜帶新娘急救包。</div>
+          </div>
+          <span class="role-badge role-bridesmaid">伴娘</span>
+        </label>
+        <label class="check-item" data-owner="groomsman">
+          <input type="checkbox" data-id="arr-4">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">10:00 新郎、伴郎（Ollie、2千）與男性主婚人西裝整燙、佩戴肩膀磁吸動物玩偶</div>
+            <div class="item-desc">確認磁鐵底片固定牢靠不傷西裝，並由伴郎妥善保管結婚對戒盒。</div>
+          </div>
+          <span class="role-badge role-groomsman">伴郎</span>
+        </label>
+        <label class="check-item" data-owner="chief">
+          <input type="checkbox" data-id="arr-5">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">10:00 花藝組配送簽收（女方主婚人手腕花 × 2）</div>
+            <div class="item-desc">確認手腕花送達新娘房交給雙方媽媽配戴。</div>
+          </div>
+          <span class="role-badge role-chief">總召</span>
+        </label>
+        <label class="check-item" data-owner="photo">
+          <input type="checkbox" data-id="arr-6">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">10:00 平面婚攝（水牛）先到場架機，開拍靜物細節與新娘房換裝花絮</div>
+            <div class="item-desc">拍攝對戒、喜帖長卡、白紗禮服、LuLu 豬位上禮、手繪主桌桌卡等細節。</div>
+          </div>
+          <span class="role-badge role-photo">婚攝婚錄</span>
+        </label>
+        <label class="check-item" data-owner="photo">
+          <input type="checkbox" data-id="arr-7">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">10:30 動態婚錄（萊玥）抵達阿沐架機就位，會合水牛拍攝新娘房合照／類婚紗</div>
+            <div class="item-desc">萊玥 10:30 到場後即刻接力記錄新人、雙方父母與伴郎伴娘 6 人熱鬧合影與類婚紗。</div>
+          </div>
+          <span class="role-badge role-photo">婚攝婚錄</span>
+        </label>
+        <label class="check-item" data-owner="chief">
+          <input type="checkbox" data-id="arr-8">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">10:55 提醒雙方主婚人與伴郎伴娘於 E 廳入口集合，準備 11:00 總彩排</div>
+            <div class="item-desc">引導進場隊伍站定位，準時開始彩排不延誤。</div>
+          </div>
+          <span class="role-badge role-chief">總召</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Section 4: 11:00~11:30 午宴進場總彩排 ＆ 便當簽收 -->
+    <section class="sec-card" data-sec="4">
+      <div class="sec-head" onclick="toggleSection(this)">
+        <span class="sec-badge">11:00</span>
+        <div class="sec-title-wrap">
+          <span class="sec-zh">午宴進場總彩排、設備對點 ＆ 便當簽收【🔒 時間不能動】（11:00–11:30）</span>
+          <span class="sec-en">GRAND REHEARSAL &middot; AV TEST &middot; STAFF LUNCH</span>
+        </div>
+        <span class="sec-stat" data-sec-stat>0/7</span>
+        <span class="sec-arrow">▾</span>
+      </div>
+      <div class="items-list">
+        <label class="check-item" data-owner="amy">
+          <input type="checkbox" data-id="reh-1">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">11:00 Amy 帶領進場走位總彩排（一進 ➔ 交手＆爸爸致詞 ➔ 誓言＆趣味證婚＆戴對戒 ➔ 六人舉杯）</div>
+            <div class="item-desc">確認走道順序（伴郎伴娘 ➔ 男方爸媽 ➔ 女方爸媽 ➔ 新郎 ➔ 新娘）、趣味證婚「不 Kiss」反轉節奏與戴戒順序（新郎先幫新娘戴、左手無名指）。</div>
           </div>
           <span class="role-badge role-amy">婚顧主持</span>
         </label>
-        <label class="check-item" data-owner="sound">
-          <input type="checkbox" data-id="item-28">
+        <label class="check-item" data-owner="chief">
+          <input type="checkbox" data-id="reh-2">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">中央舞台 LED 大螢幕滑門測試【定案方案 C 雙重聯動】</div>
-            <div class="item-desc">實測左右滑開秒數、二進熱舞走出來點位、三進漫步走進螢幕深處動線。</div>
+            <div class="item-title">11:00 後 總召簽收工作人員午餐便當（共 14 份）並分批發放</div>
+            <div class="item-desc">平面攝影 2、動態攝影 2、新秘 3、現場佈置 5、主持 1、音控 1；便當 11:00 後送達，由總召點收並安排大家於彩排後／迎賓前空檔用餐。</div>
+          </div>
+          <span class="role-badge role-chief">總召</span>
+        </label>
+        <label class="check-item" data-owner="sound">
+          <input type="checkbox" data-id="reh-3">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">中央舞台 LED 大螢幕滑門測試（二進開門熱舞 ＆ 三進走入螢幕謝幕）</div>
+            <div class="item-desc">實測滑門開合秒數、二進登場走位與三進謝幕動線。</div>
           </div>
           <span class="role-badge role-sound">音響燈光</span>
         </label>
         <label class="check-item" data-owner="sound">
-          <input type="checkbox" data-id="item-29">
+          <input type="checkbox" data-id="reh-4">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">影音設備對點：開場影片 1080p MP4、成長影片、動物賽跑投影畫面</div>
-            <div class="item-desc">筆電 HDMI 畫面測試、全場投影畫面比例與無線麥克風音量確認。</div>
+            <div class="item-title">影音與麥克風對點（開場影片、成長影片、一進歌單、二進 2分59秒熱舞串燒）</div>
+            <div class="item-desc">筆電 HDMI 設「延伸螢幕」、關閉 LINE 通知與勿擾模式、插上電源不休眠，確認無線麥克風×2音量正常。</div>
           </div>
           <span class="role-badge role-sound">音響燈光</span>
         </label>
         <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-30">
+          <input type="checkbox" data-id="reh-5">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">二進 K-POP 三段式熱舞走位過場音樂對點（2分59秒，整整3分鐘）</div>
-            <div class="item-desc">①田小娟女舞(75s) ➔ ⚡2s交疊淡入 ➔ ②ATEEZ男舞(47s) ➔ ③Trouble Maker合舞(60s，口哨無縫銜接版) 定格 Ending Pose 與舞台合照走位確認（320k MP3 已混音備妥）。</div>
+            <div class="item-title">二進 K-POP 三段式熱舞走位對點</div>
+            <div class="item-desc">① 田小娟女舞 (75s) ➔ ② ATEEZ 男舞 (47s) ➔ ③ Trouble Maker 合舞 (60s) 確認舞台站位與 Ending Pose。</div>
           </div>
           <span class="role-badge role-couple">新郎新娘</span>
         </label>
         <label class="check-item" data-owner="sound">
-          <input type="checkbox" data-id="item-31">
+          <input type="checkbox" data-id="reh-6">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">大螢幕連線測試：「森林動物大賽跑」大螢幕廣播端（screen.html）</div>
-            <div class="item-desc">確認即時賽道跑者動畫流暢、30 秒迷霧衝刺效果與頒獎台正常運作。</div>
+            <div class="item-title">大螢幕「森林動物大賽跑」連線實測（screen.html）</div>
+            <div class="item-desc">筆電連專用 5G 熱點或有線網路，確認左側常駐 QR Code 掃碼順暢、按「🧪 本地安全演練」確認 30 秒迷霧與頒獎台正常（不影響已加入賓客）。</div>
           </div>
           <span class="role-badge role-sound">音響燈光</span>
         </label>
         <label class="check-item" data-owner="photo">
-          <input type="checkbox" data-id="item-32">
+          <input type="checkbox" data-id="reh-7">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">彩排後阿沐歐風城堡造景類婚紗快拍（11:25–11:30）</div>
-            <div class="item-desc">水牛與萊玥引導新人與伴郎伴娘拍攝氣勢大片。</div>
+            <div class="item-title">11:25 彩排結束後阿沐城堡造景快拍類婚紗（水牛、萊玥）</div>
+            <div class="item-desc">把握賓客陸續抵達前空檔，於歐風城堡造景快速拍攝新人與伴郎伴娘合照。</div>
           </div>
           <span class="role-badge role-photo">婚攝婚錄</span>
         </label>
       </div>
     </section>
 
-    <!-- Section 5: 11:30~12:30 迎賓接待與禮金桌 -->
+    <!-- Section 5: 11:30~12:30 迎賓接待、場內佈置確認與準備開席 -->
     <section class="sec-card" data-sec="5">
       <div class="sec-head" onclick="toggleSection(this)">
         <span class="sec-badge">11:30</span>
         <div class="sec-title-wrap">
-          <span class="sec-zh">迎賓接待與禮金桌就位【🔒 時間不能動】（11:30–12:30）</span>
-          <span class="sec-en">RECEPTION & GUEST WELCOMING</span>
+          <span class="sec-zh">迎賓接待、場內佈置確認 ＆ 準備開席【🔒 時間不能動】（11:30–12:30）</span>
+          <span class="sec-en">RECEPTION &middot; TABLE SETUP &middot; GUEST WELCOMING</span>
         </div>
-        <span class="sec-stat" data-sec-stat>0/8</span>
+        <span class="sec-stat" data-sec-stat>0/9</span>
         <span class="sec-arrow">▾</span>
       </div>
       <div class="items-list">
         <label class="check-item" data-owner="reception">
-          <input type="checkbox" data-id="item-33">
+          <input type="checkbox" data-id="wel-1">
           <span class="custom-box"></span>
           <div class="item-content">
             <div class="item-title">禮金桌就位：禮金簿、紅包袋、計算機、簽字筆備妥，專人點收禮金</div>
@@ -903,292 +948,145 @@
           <span class="role-badge role-reception">禮金接待</span>
         </label>
         <label class="check-item" data-owner="reception">
-          <input type="checkbox" data-id="item-34">
+          <input type="checkbox" data-id="wel-2">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">賓客查驗排桌筆電/平板就位（開啟 Google 試算表母檔）</div>
-            <div class="item-desc">接待人員即時輸入賓客姓名，秒查桌號並親切引導帶位。</div>
+            <div class="item-title">A2 手繪座位圖看板擺放於入口收禮處旁 ＋ 查桌平板／筆電就位</div>
+            <div class="item-desc">開啟 Google 試算表母檔與群組稱謂版座位圖，賓客報姓名秒查 27 桌花名桌次。</div>
+          </div>
+          <span class="role-badge role-reception">禮金接待</span>
+        </label>
+        <label class="check-item" data-owner="reception">
+          <input type="checkbox" data-id="wel-3">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">主桌確認：擺放 10 位「12/12 童話森林主桌個人桌卡」（確認林碧霞外婆素食標）</div>
+            <div class="item-desc">逐一核對主桌 10 位貴賓席次（新人、雙方父母、媒婆、新郎舅舅、新娘奶奶、新娘外婆素食）。</div>
+          </div>
+          <span class="role-badge role-reception">禮金接待</span>
+        </label>
+        <label class="check-item" data-owner="reception">
+          <input type="checkbox" data-id="wel-4">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">全場 27 桌位上禮逐桌擺放完成：「罐頭豬 LuLu 動物森林派對萌粒」</div>
+            <div class="item-desc">確認 1 主桌 ＋ 26 植栽花名客桌每席桌前皆已放妥位上禮。</div>
+          </div>
+          <span class="role-badge role-reception">禮金接待</span>
+        </label>
+        <label class="check-item" data-owner="reception">
+          <input type="checkbox" data-id="wel-5">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">森林簽到區 ＆ 背板公仔佈置完成</div>
+            <div class="item-desc">擺妥年輪木片簽到相框、簽名筆、紙本喜帖 Demo 樣張、婚紗謝卡與寶可夢／森林動物公仔。</div>
+          </div>
+          <span class="role-badge role-reception">禮金接待</span>
+        </label>
+        <label class="check-item" data-owner="reception">
+          <input type="checkbox" data-id="wel-6">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">喜餅補發清點與簽收發放</div>
+            <div class="item-desc">依補餅名冊核對發放並劃記，避免漏發或重複領取。</div>
           </div>
           <span class="role-badge role-reception">禮金接待</span>
         </label>
         <label class="check-item" data-owner="sound">
-          <input type="checkbox" data-id="item-35">
+          <input type="checkbox" data-id="wel-7">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">會館大螢幕開啟「迎賓動態視覺」（welcome-screen.html）</div>
-            <div class="item-desc">播放童話森林動態、隨機彩蛋小鹿、水獺、小熊貓動畫。</div>
+            <div class="item-title">大螢幕開啟迎賓動態畫面（welcome-screen.html）與森林迎賓原音清單</div>
+            <div class="item-desc">全螢幕播放童話森林晨曦動物彩蛋畫面，營造沉浸式迎賓氛圍。</div>
           </div>
           <span class="role-badge role-sound">音響燈光</span>
         </label>
-        <label class="check-item" data-owner="reception">
-          <input type="checkbox" data-id="item-36">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">全場桌上位上禮逐桌確認：全場 28 桌每席桌前已擺放「罐頭豬 LuLu 動物森林派對萌粒」</div>
-            <div class="item-desc">位上禮人手一隻（配合全場 28 桌已備足），賓客入座拆盒驚喜破冰！</div>
-          </div>
-          <span class="role-badge role-reception">禮金接待</span>
-        </label>
-        <label class="check-item" data-owner="reception">
-          <input type="checkbox" data-id="item-37">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">森林簽到區佈置：簽到投入框與簽名筆備妥，引導賓客留念</div>
-            <div class="item-desc">陳列紙本喜帖 Demo 樣張與婚紗謝卡供親友索取。</div>
-          </div>
-          <span class="role-badge role-reception">禮金接待</span>
-        </label>
-        <label class="check-item" data-owner="reception">
-          <input type="checkbox" data-id="item-38">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">喜餅發放確認：核對補發清單發放並劃記簽收</div>
-            <div class="item-desc">核對 Google 試算表補餅名冊，發放無誤。</div>
-          </div>
-          <span class="role-badge role-reception">禮金接待</span>
-        </label>
         <label class="check-item" data-owner="photo">
-          <input type="checkbox" data-id="item-39">
+          <input type="checkbox" data-id="wel-8">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">婚攝婚錄於迎賓背板與新娘房捕捉賓客互動與合影</div>
-            <div class="item-desc">捕捉賓客入座拆 LuLu 豬萌粒開箱、新娘房親友合影打卡。</div>
+            <div class="item-title">婚攝（水牛）與婚錄（萊玥）於背板區與新娘房捕捉賓客互動合影</div>
+            <div class="item-desc">記錄賓客簽到、拆 LuLu 豬位上禮與新娘房親友探房合照。</div>
           </div>
           <span class="role-badge role-photo">婚攝婚錄</span>
         </label>
         <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-40">
+          <input type="checkbox" data-id="wel-9">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">12:20 提醒全場入席，總召與 Amy 統計出席率準備開席</div>
-            <div class="item-desc">確認主桌及親友桌入座情況，通知廚房準備出菜。</div>
+            <div class="item-title">12:20 催促全場入席，總召與 Amy 核對出席狀況準備 12:25 準時開場</div>
+            <div class="item-desc">確認主桌與親友桌入座、通知廚房備菜，12:30 正式一進開宴！（開席後流程由 Amy 全權控場）</div>
           </div>
           <span class="role-badge role-chief">總召</span>
         </label>
       </div>
     </section>
 
-    <!-- Section 6: 12:30~13:05 一進 ＆ 證婚 ＆ 開席出菜 ＆ 成長影片 -->
+    <!-- Section 6: 送客後結算、清點與撤場 -->
     <section class="sec-card" data-sec="6">
       <div class="sec-head" onclick="toggleSection(this)">
-        <span class="sec-badge">12:30</span>
+        <span class="sec-badge">送客後</span>
         <div class="sec-title-wrap">
-          <span class="sec-zh">一進 ＆ 證婚 ＆ 開席出菜 ＆ 成長影片（12:30–13:05）</span>
-          <span class="sec-en">FIRST ENTRANCE, CEREMONY & FEAST OPENING</span>
-        </div>
-        <span class="sec-stat" data-sec-stat>0/7</span>
-        <span class="sec-arrow">▾</span>
-      </div>
-      <div class="items-list">
-        <label class="check-item" data-owner="sound">
-          <input type="checkbox" data-id="item-41">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">12:25 迎賓提醒 ＆ 12:28 播放開場影片【方案 A：全新製作・山海穿梭大片 90秒】</div>
-            <div class="item-desc">12:25 Amy 廣播提醒就座，全場燈光漸暗；12:28 播放山海史詩大片，Amy 震撼開場引言預告入場！</div>
-          </div>
-          <span class="role-badge role-sound">音響燈光</span>
-        </label>
-        <label class="check-item" data-owner="amy">
-          <input type="checkbox" data-id="item-42">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">12:30 第一次進場（約 5 分鐘）</div>
-            <div class="item-desc">走道不擁擠：伴郎伴娘 ➔ 男方爸媽 ➔ 女方爸媽 ➔ 新郎 ➔ 新娘白紗自信活潑登場，走向舞台。</div>
-          </div>
-          <span class="role-badge role-amy">婚顧主持</span>
-        </label>
-        <label class="check-item" data-owner="amy">
-          <input type="checkbox" data-id="item-43">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">12:35 舞台交手與雙方爸爸致詞（約 5 分鐘）</div>
-            <div class="item-desc">新娘登台先經爸媽，爸爸接麥交手並親自致詞祝福（約1.5~2分） ➔ 新郎爸爸接棒致詞感謝歡迎（約1.5~2分）！</div>
-          </div>
-          <span class="role-badge role-amy">婚顧主持</span>
-        </label>
-        <label class="check-item" data-owner="amy">
-          <input type="checkbox" data-id="item-44">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">12:40 交換誓詞與證婚儀式（約 5 分鐘）</div>
-            <div class="item-desc">①新人彼此交換誓言 ➔ ②Amy 證婚儀式（趣味版） ➔ ③新人為彼此戴上對戒（伴郎遞戒盒，不 Kiss）。</div>
-          </div>
-          <span class="role-badge role-amy">婚顧主持</span>
-        </label>
-        <label class="check-item" data-owner="amy">
-          <input type="checkbox" data-id="item-45">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">12:45 家庭牽手舉杯拍照 ＆ 12:49 入席主桌就位（充裕 6 分鐘緩衝）</div>
-            <div class="item-desc">六人緊緊牽手合體大家庭 ➔ 溫暖相擁 ➔ 舉杯向全場大舉杯 ➔ 舞台全家福 ➔ 12:49 步下舞台主桌就座，新秘妃妃順裙擺。</div>
-          </div>
-          <span class="role-badge role-amy">婚顧主持</span>
-        </label>
-        <label class="check-item" data-owner="amy">
-          <input type="checkbox" data-id="item-46">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">12:55 正式開席出菜【🔒 時間不能動】＆ 長輩上台致詞【解法 A】</div>
-            <div class="item-desc">12:55 飯店準時出第一道菜！Amy 引言邀請新郎特邀長輩上台致詞 2~3 分鐘，新人與主婚人在主桌聆聽致敬。</div>
-          </div>
-          <span class="role-badge role-amy">婚顧主持</span>
-        </label>
-        <label class="check-item" data-owner="sound">
-          <input type="checkbox" data-id="item-47">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">13:00 播放成長影片 ＆ 13:05 新人離席換裝（二進換裝充裕 35 分鐘！）</div>
-            <div class="item-desc">邊用餐邊看影片，影片播畢新人致意退場換裝，全場享用主菜與拆 LuLu 豬萌粒，13:40 二進熱舞。</div>
-          </div>
-          <span class="role-badge role-sound">音響燈光</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- Section 7: 13:05~14:15 新人換裝 ＆ 二進熱舞 ＆ 敬酒賽跑 -->
-    <section class="sec-card" data-sec="7">
-      <div class="sec-head" onclick="toggleSection(this)">
-        <span class="sec-badge">13:05</span>
-        <div class="sec-title-wrap">
-          <span class="sec-zh">新娘換裝 ＆ 二進 K-POP 熱舞 ＆ 敬酒動物賽跑（13:05–14:15）</span>
-          <span class="sec-en">DRESS CHANGE, K-POP DANCE & ANIMAL RACE</span>
-        </div>
-        <span class="sec-stat" data-sec-stat>0/7</span>
-        <span class="sec-arrow">▾</span>
-      </div>
-      <div class="items-list">
-        <label class="check-item" data-owner="mua">
-          <input type="checkbox" data-id="item-48">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">13:05~13:40 新娘更換二進舞裙 ＆ 伴娘換穿好跳舞衣服（足足 35 分鐘超充裕！）</div>
-            <div class="item-desc">新秘妃妃協助新娘換穿水藍色舞裙與妝髮調整；伴娘（文魚、Linda）換穿俐落好跳舞服飾，新人與儐相充分休息伸展。</div>
-          </div>
-          <span class="role-badge role-mua">新娘秘書</span>
-        </label>
-        <label class="check-item" data-owner="groomsman">
-          <input type="checkbox" data-id="item-49">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">13:35 伴郎伴娘熱舞造型墨鏡 × 6 就位、於舞台滑門後方等候</div>
-            <div class="item-desc">伴娘已換好跳舞衣服，伴郎戴上帥氣墨鏡（二進不戴磁吸玩偶好施展大動作），全體就緒。</div>
-          </div>
-          <span class="role-badge role-groomsman">伴郎</span>
-        </label>
-        <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-50">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">13:40 二進引爆：大螢幕滑開！K-POP 三段式熱舞秀震撼登場！（2分59秒，整整3分鐘）</div>
-            <div class="item-desc">① 田小娟女團秀 (75s) ➔ ⚡2s交疊淡入 ➔ ② ATEEZ 男團接力 (47s) ➔ ③ Trouble Maker 甜蜜合體 (60s，口哨無縫銜接版) Ending Pose！（320k MP3 已混音備妥）</div>
-          </div>
-          <span class="role-badge role-couple">新郎新娘</span>
-        </label>
-        <label class="check-item" data-owner="amy">
-          <input type="checkbox" data-id="item-51">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">13:45 Amy 廣播啟動「森林動物大賽跑」！大螢幕切換賽道投影</div>
-            <div class="item-desc">「新人逐桌敬酒了！大螢幕開啟 15 分鐘森林動物大賽跑，快掃碼點擊手機幫動物衝刺！」</div>
-          </div>
-          <span class="role-badge role-amy">婚顧主持</span>
-        </label>
-        <label class="check-item" data-owner="groomsman">
-          <input type="checkbox" data-id="item-52">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">13:45~14:05 新人逐桌敬酒，伴郎伴娘隨行拿假酒/蔓越莓汁</div>
-            <div class="item-desc">新人優雅向各桌長輩致謝；賓客邊吃邊點手機玩賽跑，完全不無聊！</div>
-          </div>
-          <span class="role-badge role-groomsman">伴郎</span>
-        </label>
-        <label class="check-item" data-owner="sound">
-          <input type="checkbox" data-id="item-53">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">14:05 敬酒結束新人回舞台，賽跑最後 30 秒迷霧終極狂暴衝刺！</div>
-            <div class="item-desc">後台（forest-race.html?admin=1）觸發 30 秒迷霧狂暴！全場起立盲打瘋狂衝刺！</div>
-          </div>
-          <span class="role-badge role-sound">音響燈光</span>
-        </label>
-        <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-54">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">14:07 揭曉前三名動物陣營，分批登台頒獎合照（每批 5 人完全不擠！）</div>
-            <div class="item-desc">季軍(5人) ➔ 亞軍(5人) ➔ 冠軍(5人) 依序上台；伴郎依批次遞禮品，新人親手頒發，水牛拍下 3 組專屬得獎合照！</div>
-          </div>
-          <span class="role-badge role-chief">總召</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- Section 8: 14:15~15:30 三進謝幕 ＆ 送客合影 ＆ 尾款點收 -->
-    <section class="sec-card" data-sec="8">
-      <div class="sec-head" onclick="toggleSection(this)">
-        <span class="sec-badge">14:15</span>
-        <div class="sec-title-wrap">
-          <span class="sec-zh">三進謝幕 ＆ 送客合影 ＆ 尾款點收（14:15–15:30）</span>
-          <span class="sec-en">THIRD ENTRANCE & FINALE FAREWELL</span>
+          <span class="sec-zh">送客後結算、物資清點 ＆ 撤場賦歸</span>
+          <span class="sec-en">AFTER FAREWELL &middot; SETTLEMENT &amp; PACK-UP</span>
         </div>
         <span class="sec-stat" data-sec-stat>0/6</span>
         <span class="sec-arrow">▾</span>
       </div>
       <div class="items-list">
-        <label class="check-item" data-owner="mua">
-          <input type="checkbox" data-id="item-55">
+        <label class="check-item" data-owner="reception">
+          <input type="checkbox" data-id="end-1">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">14:15~14:40 新娘回【舞台後方休息室】更換第三套送客造型（25分鐘）</div>
-            <div class="item-desc">妃妃精緻補妝、更換送客澎裙造型；全場賓客享用甜點水果。</div>
+            <div class="item-title">喜糖提籃歸還阿沐會館，收整剩餘喜糖、謝卡與禮金簿</div>
+            <div class="item-desc">確認禮金簿、簽到資料與全部禮金安全交接給新人或指定家長。</div>
+          </div>
+          <span class="role-badge role-reception">禮金接待</span>
+        </label>
+        <label class="check-item" data-owner="chief">
+          <input type="checkbox" data-id="end-2">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">會館帳單核對 ＆ 結清尾款（約 40 萬）</div>
+            <div class="item-desc">總召與阿沐業務逐筆核對實際開桌數與加點項目，完成尾款結清並留存收據。</div>
+          </div>
+          <span class="role-badge role-chief">總召</span>
+        </label>
+        <label class="check-item" data-owner="chief">
+          <input type="checkbox" data-id="end-3">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">發放各廠商尾款紅包 ＆ 工作人員感謝紅包</div>
+            <div class="item-desc">確認攝影（水牛）、錄影（萊玥）、新秘（妃妃）、伴娘化妝師、主持（Amy）、音控、伴郎伴娘與接待紅包皆已發放致謝。</div>
+          </div>
+          <span class="role-badge role-chief">總召</span>
+        </label>
+        <label class="check-item" data-owner="mua">
+          <input type="checkbox" data-id="end-4">
+          <span class="custom-box"></span>
+          <div class="item-content">
+            <div class="item-title">新娘三套禮服、頭紗與新郎西裝完整裝袋點收</div>
+            <div class="item-desc">逐一核對禮服件數、裙撐、飾品、婚鞋與結婚對戒，確認無遺漏或受損以便後續還衣。</div>
           </div>
           <span class="role-badge role-mua">新娘秘書</span>
         </label>
-        <label class="check-item" data-owner="couple">
-          <input type="checkbox" data-id="item-56">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">14:40 三次進場：大螢幕滑開新人登場，發表真情致謝詞、全體舉杯</div>
-            <div class="item-desc">聖明與婉錡感謝父母養育之恩與全場好友蒞臨。</div>
-          </div>
-          <span class="role-badge role-couple">新郎新娘</span>
-        </label>
-        <label class="check-item" data-owner="sound">
-          <input type="checkbox" data-id="item-57">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">14:43 【方案 C 浪漫謝幕】：新人漫步「走進大螢幕深處」退場！</div>
-            <div class="item-desc">大螢幕閉合浮現「Happily Ever After」字樣，新人自螢幕後走道直達外場送客背板。</div>
-          </div>
-          <span class="role-badge role-sound">音響燈光</span>
-        </label>
-        <label class="check-item" data-owner="photo">
-          <input type="checkbox" data-id="item-58">
-          <span class="custom-box"></span>
-          <div class="item-content">
-            <div class="item-title">14:45 送客合影【🔒 時間不能動】：發放送客喜糖（品項待定）</div>
-            <div class="item-desc">水牛與萊玥引導全體親友至森林背板合影，新人親送喜糖。</div>
-          </div>
-          <span class="role-badge role-photo">婚攝婚錄</span>
-        </label>
         <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-59">
+          <input type="checkbox" data-id="end-5">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">15:30 尾款現金點收與廠商結清（會館約40萬 ＋ 各廠商尾款紅包）</div>
-            <div class="item-desc">總召與會館業務逐筆核對消費帳單，完成現金尾款點交與紅包發放。</div>
+            <div class="item-title">會場物資打包裝車（A2 座位圖看板、年輪簽到框、森林公仔、剩餘位上禮／喜餅）</div>
+            <div class="item-desc">撤收收禮處、背板區與主桌桌卡紀念品，全數清點上車。</div>
           </div>
           <span class="role-badge role-chief">總召</span>
         </label>
-        <label class="check-item" data-owner="chief">
-          <input type="checkbox" data-id="item-60">
+        <label class="check-item" data-owner="bridesmaid">
+          <input type="checkbox" data-id="end-6">
           <span class="custom-box"></span>
           <div class="item-content">
-            <div class="item-title">15:45 會場物資打包裝箱撤場（禮服、相框、公仔道具全數裝車）</div>
-            <div class="item-desc">檢查休息室無遺留物品，圓滿賦歸！🎉</div>
+            <div class="item-title">新娘房 ＆ 舞台後方第二休息室最後巡檢清場</div>
+            <div class="item-desc">檢查插座充電器、手提包、換洗衣物、鞋子與隨身物品無遺留，圓滿賦歸！🎉</div>
           </div>
-          <span class="role-badge role-chief">總召</span>
+          <span class="role-badge role-bridesmaid">伴娘</span>
         </label>
       </div>
     </section>
@@ -1207,7 +1105,7 @@
   // =========================================================
   // 本地快取與進度統計 (LocalStorage & Progress Tracking)
   // =========================================================
-  const STORAGE_KEY = 'bw_wedding_1212_checklist_state';
+  const STORAGE_KEY = 'bw_wedding_1212_checklist_state_v2';
 
   function getStoredState() {
     try {
